@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ブイヤント航空懇談会 | 会誌バックナンバー</title>
+    <meta name="description" content="ブイヤント航空懇談会の機関誌「ブイヤント航空」創刊号（1974年）からVol.46（2019年）までのバックナンバー目次です。">
+    <link rel="icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- 共通 CSS --- */
+        :root {
+            /* メインカラー（アクセント：線・枠・帯などに使用） */
+            --main-color: #45a5b7;
+            --main-color-alt: #42a6b7;
+            /* 文字用の濃い色（白背景で読みやすいコントラストを確保） */
+            --main-dark: #256f7d;
+            --main-deep: #15363d;
+            /* 背景用の淡い色 */
+            --main-pale: #eef7f9;
+
+            --light-gray: #f4f4f4;
+            --medium-gray: #7a8a8e;
+            --border-gray: #d6e6ea;
+            --text-color: #333333;
+            --white: #ffffff;
+        }
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+        header {
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-top: 4px solid var(--main-color);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .logo a { display: flex; align-items: center; text-decoration: none; }
+        .logo-img { height: 64px; width: auto; max-width: 100%; display: block; transition: opacity 0.3s; }
+        .logo-img:hover { opacity: 0.8; }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 10px 20px;
+            min-height: 60px;
+        }
+        .logo { font-weight: bold; font-size: 1.2rem; color: var(--main-dark); letter-spacing: 0.05em; }
+        nav ul { list-style: none; display: flex; margin: 0; padding: 0; }
+        nav ul li { margin-left: 20px; }
+        nav ul li a { text-decoration: none; color: var(--text-color); font-weight: bold; transition: color 0.3s; }
+        nav ul li a:hover, nav ul li a.active { color: var(--main-dark); border-bottom: 2px solid var(--main-color); padding-bottom: 5px;}
+
+        /* コンポーネント */
+        .container { max-width: 1000px; margin: 0 auto; padding: 5rem 20px; }
+        .section-title { text-align: center; font-size: 2.2rem; color: var(--main-dark); margin-bottom: 3rem; position: relative; }
+        .section-title::after { content: ''; display: block; width: 40px; height: 3px; background: var(--main-color); margin: 15px auto; }
+        .content-flex { display: flex; gap: 50px; align-items: center; flex-wrap: wrap; }
+        .text { flex: 1.2; min-width: 300px; }
+        .image-box { flex: 0.8; min-width: 300px; background: var(--main-pale); border-radius: 4px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .bg-light { background-color: var(--light-gray); }
+        .bg-dark { background-color: var(--main-dark); color: var(--white); text-align: center; }
+        .bg-dark .section-title { color: var(--white); }
+        .bg-dark .section-title::after { background: var(--white); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: var(--white); padding: 2.5rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); transition: transform 0.3s; border: 1px solid var(--border-gray); }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+        .card h3 { color: var(--main-dark); margin-top: 0; border-bottom: 1px solid var(--main-color); padding-bottom: 10px; display: inline-block; }
+        footer { background: var(--main-deep); color: #c9e6ec; text-align: center; padding: 2.5rem; font-size: 0.8rem; letter-spacing: 0.05em; border-top: 4px solid var(--main-color); }
+
+        /* ヒーローエリア */
+        .hero {
+            /* 文字を読みやすくするための薄い暗幕 + 背景画像（不要なら linear-gradient(...) の部分を削除） */
+            background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('top.png');
+            background-size: cover; background-position: center;
+            height: 70vh; display: flex; align-items: center; justify-content: center; color: var(--white); text-align: center;
+        }
+        .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 0.5rem; letter-spacing: 0.1em; }
+        .hero p { font-size: 1.2rem; opacity: 0.95; }
+
+        /* サブページ用ミニヒーロー */
+        .sub-hero { background: linear-gradient(135deg, var(--main-dark), var(--main-color)); padding: 4rem 20px; text-align: center; color: var(--white); }
+        .sub-hero h1 { margin: 0; font-size: 2.5rem; letter-spacing: 0.05em; }
+
+        /* ▼ News一覧用のリンクカードスタイル ▼ */
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .news-link-card {
+            display: flex;
+            align-items: baseline; /* テキストのベースラインで揃える */
+            gap: 1.5rem;
+            background: var(--white);
+            padding: 1.5rem 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-gray);
+            border-left: 6px solid var(--main-color); /* border の後に書かないと上書きされる */
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+        .news-link-card:hover {
+            transform: translateX(8px);
+            border-left-color: var(--main-dark);
+            box-shadow: 0 6px 15px rgba(37,111,125,0.15);
+        }
+        .news-date {
+            color: var(--main-dark);
+            font-size: 0.95rem;
+            white-space: nowrap; /* 日付が改行されないようにする */
+        }
+        .news-link-card h3 {
+            margin: 0;
+            color: var(--text-color);
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+
+
+        /* ▼ サブページ共通パーツ ▼ */
+        .sub-hero p { margin: 0.5rem 0 0; opacity: 0.9; }
+        .page-section { padding-bottom: 2rem; }
+        .page-section + .page-section { padding-top: 1rem; }
+        main > .page-section:last-child { padding-bottom: 5rem; }
+        .section-heading { box-sizing: border-box; max-width: 800px; font-size: 1.5rem; color: var(--main-dark); border-left: 6px solid var(--main-color); padding-left: 0.8rem; margin: 0 auto 1.5rem; line-height: 1.4; }
+        .lead { max-width: 800px; margin: 0 auto 2rem; }
+        .placeholder { color: var(--medium-gray); }
+        main .grid { max-width: 800px; margin: 0 auto; }
+
+        /* 表（会費・役員・連絡先など） */
+        .info-table { width: 100%; max-width: 800px; margin: 0 auto; border-collapse: collapse; background: var(--white); }
+        .info-table th, .info-table td { border: 1px solid var(--border-gray); padding: 0.9rem 1.2rem; text-align: left; vertical-align: top; }
+        .info-table th { background: var(--main-pale); color: var(--main-dark); width: 30%; white-space: nowrap; }
+        .info-table thead th { background: var(--main-color); color: var(--white); width: auto; }
+
+        /* 手順（入会の流れなど） */
+        .step-list { list-style: none; counter-reset: step; max-width: 800px; margin: 0 auto; padding: 0; }
+        .step-list li { counter-increment: step; position: relative; background: var(--white); border: 1px solid var(--border-gray); border-radius: 8px; padding: 1.2rem 1.5rem 1.2rem 4.5rem; margin-bottom: 1rem; }
+        .step-list li::before { content: counter(step); position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%); width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--main-color); color: var(--white); font-weight: bold; display: flex; align-items: center; justify-content: center; }
+        .step-list h3 { margin: 0 0 0.3rem; font-size: 1.1rem; color: var(--main-dark); }
+        .step-list p { margin: 0; }
+
+        /* 年表（沿革） */
+        .timeline { max-width: 800px; margin: 0 auto; border-left: 3px solid var(--main-color); padding-left: 1.8rem; }
+        .timeline-item { position: relative; margin-bottom: 1.8rem; }
+        .timeline-item::before { content: ''; position: absolute; left: calc(-1.8rem - 8px); top: 0.55rem; width: 13px; height: 13px; border-radius: 50%; background: var(--white); border: 3px solid var(--main-color); }
+        .timeline-year { font-weight: bold; color: var(--main-dark); }
+        .timeline-item p { margin: 0.2rem 0 0; }
+
+        /* ボタン */
+        .btn { display: inline-block; background: var(--main-dark); color: var(--white); text-decoration: none; font-weight: bold; padding: 0.8rem 2rem; border-radius: 999px; transition: background 0.3s; }
+        .btn:hover { background: var(--main-color); }
+        .center { text-align: center; }
+
+        @media (max-width: 768px) {
+            .sub-hero { padding: 3rem 20px; }
+            .sub-hero h1 { font-size: 1.9rem; }
+            .container.page-section { padding-bottom: 1.5rem; }
+            .container.page-section + .container.page-section { padding-top: 0.5rem; }
+            main > .container.page-section:last-child { padding-bottom: 3rem; }
+            .info-table th, .info-table td { padding: 0.7rem 0.8rem; }
+            /* 項目名：内容 の2列表はスマホで縦積みにする */
+            .info-table.kv th, .info-table.kv td { display: block; width: auto; }
+            .info-table.kv th { border-bottom: none; }
+        }
+
+        /* ▼ スマホ対応（レスポンシブ） ▼ */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; padding: 15px 0; gap: 15px; }
+            nav ul { justify-content: center; flex-wrap: wrap; gap: 10px; }
+            nav ul li { margin: 0 10px; }
+            .logo-img { height: 52px; }
+            .hero { height: 50vh; }
+            .container { padding: 3rem 20px; }
+            .section-title { font-size: 1.8rem; }
+            .content-flex { gap: 30px; }
+            /* スマホでは横並びを縦並びに強制 */
+            .text, .image-box { flex: 100%; min-width: 100%; }
+            /* Newsカードはスマホでは日付と見出しを縦並びに */
+            .news-link-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+                padding: 1.2rem 1.5rem;
+            }
+            .news-date { font-size: 0.85rem; }
+            .news-link-card h3 { font-size: 1.1rem; }
+        }
+
+        /* ▼ 追加パーツ（記事・資料ページ用） ▼ */
+        a { color: var(--main-dark); }
+        .prose { max-width: 800px; margin: 0 auto; }
+        .prose p { margin: 0 0 1.2em; }
+        .prose h3 { font-size: 1.2rem; color: var(--main-dark); margin: 2.2rem 0 0.8rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--border-gray); }
+        .prose h4 { font-size: 1.05rem; color: var(--main-deep); margin: 1.6rem 0 0.5rem; }
+        .prose ol, .prose ul { padding-left: 1.6em; margin: 0 0 1.2em; }
+        .prose li { margin-bottom: 0.3em; }
+        .prose blockquote { margin: 1.5rem 0; padding: 1rem 1.5rem; background: var(--main-pale); border-left: 4px solid var(--main-color); }
+        .signature { text-align: right; margin-top: 1.5rem; }
+        .source { text-align: right; font-size: 0.9rem; color: var(--medium-gray); }
+        .note { max-width: 800px; margin: 0 auto 1.5rem; padding: 0.8rem 1.2rem; background: var(--light-gray); border-radius: 6px; font-size: 0.9rem; color: #555; }
+        .note-inline { font-size: 0.9rem; color: var(--medium-gray); }
+        .toc { max-width: 800px; margin: 0 auto 2rem; padding: 1.2rem 1.5rem; background: var(--main-pale); border-radius: 8px; }
+        .toc p { margin: 0 0 0.5rem; font-weight: bold; color: var(--main-dark); }
+        .toc ol, .toc ul { margin: 0; padding-left: 1.4em; }
+        .back-link { max-width: 800px; margin: 2rem auto 0; }
+        .table-wrap { max-width: 800px; margin: 0 auto; overflow-x: auto; }
+        .table-wrap .info-table { min-width: 560px; }
+        .info-table td.time { white-space: nowrap; color: var(--main-dark); font-weight: bold; }
+        .info-table tr.break td { background: var(--light-gray); color: var(--medium-gray); }
+        .info-table tr.session td { background: var(--main-pale); color: var(--main-dark); font-weight: bold; }
+        .bib-group { max-width: 800px; margin: 0 auto 2rem; }
+        .bib-group h3 { font-size: 1.15rem; color: var(--main-dark); margin: 2rem 0 0.6rem; }
+        .bib-group h4 { font-size: 1rem; color: var(--main-deep); margin: 1.2rem 0 0.4rem; }
+        .bib-list { margin: 0; padding-left: 1.6em; font-size: 0.92rem; line-height: 1.7; }
+        .bib-list li { margin-bottom: 0.35em; }
+        .book { display: flex; gap: 1.5rem; align-items: flex-start; }
+        .book img { width: 140px; height: auto; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); flex-shrink: 0; }
+        .book dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1rem; font-size: 0.95rem; }
+        .book dt { color: var(--main-dark); font-weight: bold; white-space: nowrap; }
+        .book dd { margin: 0; }
+        main .grid.one { grid-template-columns: 1fr; }
+        figure.map { max-width: 800px; margin: 1.5rem auto; }
+        figure.map img { width: 100%; height: auto; border: 1px solid var(--border-gray); border-radius: 4px; }
+        figure.map figcaption { text-align: center; font-size: 0.9rem; color: var(--medium-gray); margin-top: 0.4rem; }
+        .label { display: inline-block; font-size: 0.8rem; background: var(--main-pale); color: var(--main-dark); border: 1px solid var(--border-gray); border-radius: 999px; padding: 0 0.7rem; margin-right: 0.4rem; white-space: nowrap; }
+        footer .footer-links { margin: 0 0 0.5rem; }
+        footer a { color: #c9e6ec; }
+        footer a:hover { color: var(--white); }
+        .news-link-card p { margin: 0.2rem 0 0; color: var(--medium-gray); font-size: 0.9rem; }
+        .news-link-card .card-body { display: flex; flex-direction: column; }
+        @media (max-width: 768px) {
+            .book { flex-direction: column; }
+            .book img { width: 120px; }
+            .book dl { grid-template-columns: 1fr; }
+            .book dd { margin-bottom: 0.4rem; }
+        }
+
+        /* ▼ バックナンバー ▼ */
+        .bn-tools { max-width: 800px; margin: 0 auto; }
+        .bn-search { display: block; }
+        .bn-search span { display: block; font-weight: bold; color: var(--main-dark); margin-bottom: 0.4rem; }
+        .bn-search input { width: 100%; box-sizing: border-box; padding: 0.8rem 1rem; border: 1px solid var(--border-gray); border-radius: 8px; font: inherit; background: var(--white); }
+        .bn-search input:focus { outline: 2px solid var(--main-color); outline-offset: 1px; }
+        .bn-status { margin: 0.5rem 0 1rem; font-size: 0.9rem; color: var(--medium-gray); }
+        .decade-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .decade-nav a { text-decoration: none; font-size: 0.9rem; padding: 0.3rem 0.9rem; border: 1px solid var(--border-gray); border-radius: 999px; background: var(--main-pale); color: var(--main-dark); }
+        .decade-nav a:hover { background: var(--main-color); color: var(--white); }
+        .decade { max-width: 800px; margin: 0 auto 2.5rem; scroll-margin-top: 100px; }
+        .decade h3 { font-size: 1.2rem; color: var(--main-dark); margin: 0 0 1rem; padding-bottom: 0.3rem; border-bottom: 2px solid var(--main-color); }
+        .decade-range { margin-left: 0.8rem; font-size: 0.9rem; font-weight: normal; color: var(--medium-gray); }
+        .issue { background: var(--white); border: 1px solid var(--border-gray); border-left: 6px solid var(--main-color); border-radius: 8px; margin-bottom: 0.8rem; }
+        .issue summary { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.3rem 1rem; padding: 0.9rem 1.5rem; cursor: pointer; list-style: none; }
+        .issue summary::-webkit-details-marker { display: none; }
+        .issue summary::after { content: "＋"; margin-left: auto; color: var(--main-color); font-weight: bold; }
+        .issue[open] summary::after { content: "－"; }
+        .issue summary:hover { background: var(--main-pale); }
+        .issue-vol { font-weight: bold; font-size: 1.05rem; }
+        .issue-date { color: var(--main-dark); }
+        .issue-count { color: var(--medium-gray); font-size: 0.85rem; }
+        .issue-missing { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.3rem 1rem; padding: 0.9rem 1.5rem; border-left-color: var(--border-gray); background: var(--light-gray); }
+        .issue-missing .issue-vol { color: var(--medium-gray); }
+        .issue-body { padding: 0.2rem 1.5rem 1.2rem; border-top: 1px solid var(--border-gray); }
+        .issue-body h4 { margin: 1rem 0 0.2rem; font-size: 0.95rem; color: var(--main-dark); }
+        .toc-list { list-style: none; margin: 0; padding: 0; }
+        .toc-list li { display: grid; grid-template-columns: 1fr minmax(0, 16em) 4.5em; gap: 0.2rem 1rem; padding: 0.4rem 0; border-bottom: 1px dotted var(--border-gray); font-size: 0.95rem; line-height: 1.6; }
+        .toc-list li[hidden], .issue[hidden], .decade[hidden], .issue-body h4[hidden] { display: none; }
+        .toc-list .a { color: #555; font-size: 0.9rem; text-align: right; }
+        .toc-list .p { color: var(--medium-gray); font-size: 0.85rem; text-align: right; white-space: nowrap; }
+        @media (max-width: 768px) {
+            .issue summary, .issue-missing { padding: 0.8rem 1rem; }
+            .issue-body { padding: 0.2rem 1rem 1rem; }
+            .toc-list li { grid-template-columns: 1fr auto; }
+            .toc-list .t { grid-column: 1 / -1; }
+            .toc-list .a { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo.png" alt="ブイヤント航空懇談会" class="logo-img">
+            </a>
+        </div>
+        <ul>
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="membership.html">入会案内</a></li>
+            <li><a href="history.html">学会紹介</a></li>
+            <li><a href="events.html">イベント</a></li>
+            <li><a href="publications.html" class="active">出版物</a></li>
+            <li><a href="articles.html">記事</a></li>
+            <li><a href="contact.html">お問い合わせ</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="sub-hero">
+    <h1>会誌バックナンバー</h1>
+    <p>Back Numbers</p>
+</section>
+
+<main>
+
+    <!-- ▼ 導入文 ▼ -->
+    <section class="container page-section">
+        <h2 class="section-heading">会誌「ブイヤント航空」バックナンバー</h2>
+        <p class="lead">　1974年の創刊号からVol.46（2019年）までの目次です。各号をクリックすると目次が開きます。題目や著者名で全号を検索することもできます。</p>
+        <p class="lead">　バックナンバーの在庫・頒布、掲載記事の閲覧・複写については <a href="contact.html">お問い合わせ</a> ください（資料の閲覧・複写は会員の方に限ります）。</p>
+        <div class="bn-tools">
+            <label class="bn-search">
+                <span>キーワードで探す（題目・著者名）</span>
+                <input type="search" id="bn-search" placeholder="例：ツェッペリン、成層圏、草谷大郎" autocomplete="off">
+            </label>
+            <p class="bn-status" id="bn-status" aria-live="polite">50冊・728件を収録</p>
+            <div class="decade-nav" role="navigation" aria-label="年代で移動">
+                <a href="#d2010">2010年代</a>
+                <a href="#d2000">2000年代</a>
+                <a href="#d1990">1990年代</a>
+                <a href="#d1980">1980年代</a>
+                <a href="#d1970">1970年代</a>
+                <a href="#other">別冊・その他</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ▼ 各号の目次（新しい号を上に追加。details をコピーして使ってください） ▼ -->
+    <section class="container page-section">
+        <div class="decade" id="d2010">
+            <h3>2010年代<span class="decade-range">Vol.38〜46</span></h3>
+            <details class="issue" id="vol46-no-1">
+                <summary><span class="issue-vol">Vol.46 No.1</span><span class="issue-date">2019年</span><span class="issue-count">9件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭のことば</span><span class="a">会長 西村純</span><span class="p">p.1</span></li>
+                    </ul>
+                    <h4>ニュース・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤントニュース（国内外）</span><span class="a">編集委員</span><span class="p">p.4</span></li>
+                        <li><span class="t">第62回ゴードン ベネットレース</span><span class="a">市吉三郎</span><span class="p">p.11</span></li>
+                    </ul>
+                    <h4>論文・技術</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">飛行船による空中空母機の検討</span><span class="a">松尾賢治</span><span class="p">p.16</span></li>
+                        <li><span class="t">80m級高層係留LTA実証実験機の課題</span><span class="a">恩田昌彦</span><span class="p">p.22</span></li>
+                        <li><span class="t">人力羽ばたき飛行船の検討</span><span class="a">諏訪吉昭</span><span class="p">p.25</span></li>
+                        <li><span class="t">成層圏都市構想について</span><span class="a">阿竹克人</span><span class="p">p.29</span></li>
+                    </ul>
+                    <h4>ブイヤント航空懇談会から</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">2019（令和元）年度総会資料 及び 第6回ブイヤント講演会次第</span><span class="a"></span><span class="p">p.39</span></li>
+                        <li><span class="t">事務局からの各種ご案内（会則、入会申込書、役員）</span><span class="a"></span><span class="p">p.45</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol45-no-1">
+                <summary><span class="issue-vol">Vol.45 No.1</span><span class="issue-date">2018年</span><span class="issue-count">8件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭のことば</span><span class="a">会長 西村純</span><span class="p">p.1</span></li>
+                    </ul>
+                    <h4>ニュース・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤントニュース（国内外）・映像ソフト</span><span class="a">編集委員</span><span class="p">p.4</span></li>
+                        <li><span class="t">第61回ゴードン ベネットレース</span><span class="a">市吉三郎</span><span class="p">p.11</span></li>
+                        <li><span class="t">第4回ブイヤント講演会 論文集（抜粋）</span><span class="a"></span><span class="p">p.24</span></li>
+                    </ul>
+                    <h4>論文・技術</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">人力羽ばたき飛行船の初期検討</span><span class="a">諏訪吉昭、冨田匠、草谷大郎</span><span class="p">p.15</span></li>
+                        <li><span class="t">やり投げと飛行船</span><span class="a">諏訪吉昭</span><span class="p">p.20</span></li>
+                    </ul>
+                    <h4>ブイヤント航空懇談会から</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">2018（平成30）年度総会資料 及び 第5回ブイヤント講演会次第</span><span class="a"></span><span class="p">p.42</span></li>
+                        <li><span class="t">事務局からの各種ご案内（会則、入会申込書、役員）</span><span class="a"></span><span class="p">p.48</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol44-no-1">
+                <summary><span class="issue-vol">Vol.44 No.1</span><span class="issue-date">2017年</span><span class="issue-count">11件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭のことば</span><span class="a">会長 西村純</span><span class="p">p.1</span></li>
+                    </ul>
+                    <h4>ニュース・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤントニュース（国内外）</span><span class="a">編集委員</span><span class="p">p.4</span></li>
+                        <li><span class="t">殿堂入り式典に参加して</span><span class="a">豊間清</span><span class="p">p.22</span></li>
+                        <li><span class="t">「みちのく ふゆほたる」について</span><span class="a">諏訪吉昭</span><span class="p">p.26</span></li>
+                        <li><span class="t">秋田県仙北市・上桧木内の紙風船上げ祭</span><span class="a">幹事会（山川隆夫・草谷大郎）</span><span class="p">p.27</span></li>
+                        <li><span class="t">浮きもの三昧 飛行船の写真記録 2016</span><span class="a">山川隆夫</span><span class="p">p.35</span></li>
+                    </ul>
+                    <h4>論文・技術</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">〈ツェッペリン伯号〉の昼食</span><span class="a">藤森朗</span><span class="p">p.8</span></li>
+                        <li><span class="t">海外製係留気球の性能比較</span><span class="a">中島潤一、宮島春弥</span><span class="p">p.17</span></li>
+                        <li><span class="t">室内競技用飛行船の設計から飛行まで</span><span class="a">草谷大郎、冨田匠、齊藤健太、田中真里</span><span class="p">p.41</span></li>
+                    </ul>
+                    <h4>ブイヤント航空懇談会から</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">2017（平成29）年度総会資料 及び 第4回ブイヤント講演会次第</span><span class="a"></span><span class="p">p.47</span></li>
+                        <li><span class="t">事務局からの各種ご案内（会則、入会申込書、役員）</span><span class="a"></span><span class="p">p.54</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol43-no-1">
+                <summary><span class="issue-vol">Vol.43 No.1</span><span class="issue-date">2016年</span><span class="issue-count">13件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭のことば</span><span class="a">会長 西村純</span><span class="p">p.1</span></li>
+                    </ul>
+                    <h4>ニュース・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤントニュース（国内外）</span><span class="a">編集委員</span><span class="p">p.4</span></li>
+                        <li><span class="t">気球工場での係留気球製作体験</span><span class="a">角舘李果</span><span class="p">p.11</span></li>
+                        <li><span class="t">浮きもの三昧 飛行船の写真記録 2015</span><span class="a">山川隆夫</span><span class="p">p.15</span></li>
+                        <li><span class="t">各国飛行船の現況</span><span class="a">市吉三郎</span><span class="p">p.21</span></li>
+                        <li><span class="t">間伐材積み出し用無人飛行船計画・バルーン＋ドローンの可能性</span><span class="a">阿竹克人</span><span class="p">p.24</span></li>
+                        <li><span class="t">アフリカ象の密猟監視の無人飛行船計画</span><span class="a">恩田昌彦</span><span class="p">p.28</span></li>
+                    </ul>
+                    <h4>論文・技術</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">柔構造飛翔体「サテジスVer.3」と「STR」の開発</span><span class="a">坂本繭里、田組里穂、湯原正太、卯月航、松本亜紀、齊藤壮軌、柴田克哉</span><span class="p">p.33</span></li>
+                        <li><span class="t">凧型テザー風車の動力伝達テザーとテザーの形状の検討</span><span class="a">藤井裕矩、平川雅人、内山賢治、渡部武夫、草谷大郎</span><span class="p">p.39</span></li>
+                        <li><span class="t">高空風力発電用の繋留型オールインフレータブル構造航空機の検討</span><span class="a">草谷大郎、藤井裕矩、川崎天揮、冨田匠、黒田将茂、角舘李果</span><span class="p">p.47</span></li>
+                        <li><span class="t">気球を用いたハイブリッドカイトの試み</span><span class="a">小川欽也</span><span class="p">p.55</span></li>
+                    </ul>
+                    <h4>ブイヤント航空懇談会から</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">2016（平成28）年度総会資料 及び 第3回ブイヤント講演会次第</span><span class="a"></span><span class="p">p.60</span></li>
+                        <li><span class="t">事務局からの各種ご案内（会則、入会申込書、役員）</span><span class="a"></span><span class="p">p.66</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol42-no-1">
+                <summary><span class="issue-vol">Vol.42 No.1</span><span class="issue-date">2015年</span><span class="issue-count">9件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭のことば</span><span class="a">会長 西村純</span><span class="p">p.1</span></li>
+                    </ul>
+                    <h4>ニュース・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤントニュース（国内外）</span><span class="a">編集委員</span><span class="p">p.4</span></li>
+                        <li><span class="t">気球 TWO-Eaglesをサポートして</span><span class="a">市吉三郎</span><span class="p">p.11</span></li>
+                        <li><span class="t">浮きもの三昧 飛行船の写真記録 2014</span><span class="a">山川隆夫</span><span class="p">p.15</span></li>
+                        <li><span class="t">サントス・デュモンとその軽航空機 その切手を交えて</span><span class="a">飯野明</span><span class="p">p.24</span></li>
+                    </ul>
+                    <h4>論文・技術</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">柔構造飛翔体“サテジス Ver.2”の開発</span><span class="a">齊藤壮軌、太田興平、湯原正太、渡邉拓也、猪野雄伍</span><span class="p">p.32</span></li>
+                        <li><span class="t">〈ツェッペリン伯号〉の料理</span><span class="a">藤森朗</span><span class="p">p.41</span></li>
+                    </ul>
+                    <h4>ブイヤント航空懇談会から</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">2015（平成27）年度総会資料 及び 第2回ブイヤント講演会次第</span><span class="a"></span><span class="p">p.48</span></li>
+                        <li><span class="t">事務局からの各種ご案内（会則、入会申込書、役員）</span><span class="a"></span><span class="p">p.54</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol41-no-1">
+                <summary><span class="issue-vol">Vol.41 No.1</span><span class="issue-date">2014年</span><span class="issue-count">17件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭のことば</span><span class="a">会長 西村純</span><span class="p">p.1</span></li>
+                        <li><span class="t">ご挨拶</span><span class="a">副会長 川島孝幸</span><span class="p">p.4</span></li>
+                        <li><span class="t">埋火を劫火にも 「対概念」としての「LTA」対「HTA」</span><span class="a">飯沼和正</span><span class="p">p.5</span></li>
+                    </ul>
+                    <h4>追悼</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">和田忠太先生の思い出</span><span class="a">長谷川良子</span><span class="p">p.8</span></li>
+                    </ul>
+                    <h4>ニュース・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤントニュース（国内外、図書）</span><span class="a">編集委員</span><span class="p">p.12</span></li>
+                        <li><span class="t">FAI ClassBX エアロスタット</span><span class="a">市吉三郎</span><span class="p">p.23</span></li>
+                        <li><span class="t">戦後日本で飛んだ飛行船</span><span class="a">市吉三郎</span><span class="p">p.27</span></li>
+                        <li><span class="t">浮きもの三昧 飛行船の写真記録 2013</span><span class="a">山川隆夫</span><span class="p">p.32</span></li>
+                        <li><span class="t">気球工場での検査作業の体験</span><span class="a">齋藤幹大</span><span class="p">p.39</span></li>
+                    </ul>
+                    <h4>論文・技術</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">飛行船ロボット「杉風1号」の製作</span><span class="a">石垣光奏、石井康貴</span><span class="p">p.44</span></li>
+                        <li><span class="t">バルーン魚ロボット</span><span class="a">金成柱、羽賀翔大</span><span class="p">p.48</span></li>
+                        <li><span class="t">柔構造飛翔体「Non FLY」、「サテジス」の開発</span><span class="a">猪野雄伍、渡邉拓也、有田尚史、太田興平、甲斐脩一、齊藤壮軌、舟場菜穂</span><span class="p">p.53</span></li>
+                        <li><span class="t">映像転送装置搭載型自律飛行船の開発</span><span class="a">福田拓生、片山将、重國高志、滝本隆</span><span class="p">p.59</span></li>
+                        <li><span class="t">〈ヒンデンブルク号の料理〉</span><span class="a">藤森朗</span><span class="p">p.64</span></li>
+                    </ul>
+                    <h4>ブイヤント航空懇談会から</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ごあいさつ（前事務局及び新幹事代表）</span><span class="a"></span><span class="p">p.74</span></li>
+                        <li><span class="t">2014（平成26）年度総会資料 及び 第1回ブイヤント講演会次第</span><span class="a"></span><span class="p">p.75</span></li>
+                        <li><span class="t">事務局からの各種ご案内（会則、入会申込書、役員）</span><span class="a"></span><span class="p">p.81</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol40-no-1">
+                <summary><span class="issue-vol">Vol.40 No.1</span><span class="issue-date">2012年</span><span class="issue-count">12件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭のことば</span><span class="a">会長 西村純</span><span class="p">p.1</span></li>
+                    </ul>
+                    <h4>追悼</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">幹事 牧野光雄先生を偲ぶ</span><span class="a">川島孝幸</span><span class="p">p.4</span></li>
+                    </ul>
+                    <h4>ニュース・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤントニュース（国内外、図書）</span><span class="a">編集委</span><span class="p">p.9</span></li>
+                        <li><span class="t">スヌーピー号の最近</span><span class="a">市吉三郎</span><span class="p">p.19</span></li>
+                        <li><span class="t">ワーナー・エンジンの音を聴いたことがありますか。</span><span class="a">種山雅夫</span><span class="p">p.20</span></li>
+                        <li><span class="t">稲毛100周年セレモニーと飛行船</span><span class="a">諏訪吉昭、草谷大郎</span><span class="p">p.29</span></li>
+                        <li><span class="t">浮きもの三昧 2011年-2012年</span><span class="a">山川隆夫</span><span class="p">p.37</span></li>
+                        <li><span class="t">ESSロボットチャレンジ飛行船ロボットコンテスト参加報告</span><span class="a">鎌田真人、葛西湧太、川尻正太郎、佐々木亮輔、中村恭太、仲久保正人</span><span class="p">p.46</span></li>
+                    </ul>
+                    <h4>論文・技術</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">〈ツェッペリン伯号〉の歓迎2</span><span class="a">藤森朗</span><span class="p">p.52</span></li>
+                        <li><span class="t">ティルトローター型自律飛行船の開発</span><span class="a">中田翔太朗、重國高志、堀航、滝本隆</span><span class="p">p.62</span></li>
+                        <li><span class="t">バルーン魚ロボットによる周回遊泳の自律制御</span><span class="a">奥寺洋次、橋本和磨、山中崇弘、内田雅文</span><span class="p">p.69</span></li>
+                    </ul>
+                    <h4>事務局から</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">事務局からの各種ご案内（投稿論文募集、広告募集、協賛団体募集、会則、入会申込書、役員）</span><span class="a"></span><span class="p">p.75</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol39-no-1">
+                <summary><span class="issue-vol">Vol.39 No.1</span><span class="issue-date">2011年</span><span class="issue-count">10件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭のことば</span><span class="a">会長 西村純</span><span class="p">p.1</span></li>
+                    </ul>
+                    <h4>ニュース・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">国際気球委員会、日本で開催される</span><span class="a">西澤明、市吉三郎</span><span class="p">p.4</span></li>
+                        <li><span class="t">ブイヤントニュース（国内、新刊・近刊）</span><span class="a">編集委</span><span class="p">p.9</span></li>
+                        <li><span class="t">「メットライフアリコ」飛行船の飛行実施のお知らせ</span><span class="a">アリコジャパン</span><span class="p">p.12</span></li>
+                        <li><span class="t">パイロットが語る飛行船の魅力</span><span class="a">川畑良二</span><span class="p">p.14</span></li>
+                        <li><span class="t">浮きもの三昧 2010年10月-2011年5月</span><span class="a">山川隆夫</span><span class="p">p.17</span></li>
+                    </ul>
+                    <h4>論文・技術</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">〈ツェッペリン伯号〉の歓迎1</span><span class="a">藤森朗</span><span class="p">p.25</span></li>
+                        <li><span class="t">バルーン魚ロボットの飛行速度制御</span><span class="a">佐藤邦彦、内田雅文</span><span class="p">p.33</span></li>
+                        <li><span class="t">トーラス型飛行船「DUNKin'」の開発</span><span class="a">岸本直也、小幡鷹政、日比野秀徳、松野央、柳原夏樹、脇田倫弘</span><span class="p">p.38</span></li>
+                    </ul>
+                    <h4>事務局から</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">事務局からの各種ご案内（投稿論文募集、広告募集、協賛団体募集、会則、入会申込書、役員）</span><span class="a"></span><span class="p">p.43</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol38-no-1">
+                <summary><span class="issue-vol">Vol.38 No.1</span><span class="issue-date">2010年</span><span class="issue-count">13件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭のことば</span><span class="a">会長 西村純</span><span class="p">p.1</span></li>
+                    </ul>
+                    <h4>記録</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">国産飛行船開発から100年 曽祖父、山田猪三郎</span><span class="a">豊間清</span><span class="p">p.4</span></li>
+                    </ul>
+                    <h4>ニュース・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ツェッペリンNT 日本運航状況 2009～2010年</span><span class="a">佐々木義彦</span><span class="p">p.15</span></li>
+                        <li><span class="t">浮きもの三昧 2009年5月-2010年4月</span><span class="a">山川隆夫</span><span class="p">p.19</span></li>
+                        <li><span class="t">ブイヤントニュース（国内、新刊・近刊）</span><span class="a">編集委</span><span class="p">p.23</span></li>
+                        <li><span class="t">太陽熱水蒸気型飛行船の可能性について</span><span class="a">阿竹克人</span><span class="p">p.29</span></li>
+                        <li><span class="t">グラーフ・ツェッペリン号に搭載された航空郵便</span><span class="a">立川賢一</span><span class="p">p.33</span></li>
+                        <li><span class="t">新しい競技と制御系を開発した飛行船ロボットコンテスト</span><span class="a">二上貴夫</span><span class="p">p.40</span></li>
+                    </ul>
+                    <h4>論文・技術</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ヒンデンブルグ飛行船模型の製作について</span><span class="a">種山雅夫</span><span class="p">p.44</span></li>
+                        <li><span class="t">ツェッペリン伯号のワイン</span><span class="a">藤森朗</span><span class="p">p.54</span></li>
+                        <li><span class="t">室内用飛行船ロボット開発を題材にした組込みシステム教育 ―MDDロボットチャレンジ参加チーム「ふわっと」の取り組み―</span><span class="a">小倉信彦</span><span class="p">p.64</span></li>
+                        <li><span class="t">搭載カメラと画像認識航法とゴールへの着地</span><span class="a">タンスリヤボン スリヨン、島袋誠也、比嘉恵介、大城優、備後博生、武村史朗、姉崎隆</span><span class="p">p.69</span></li>
+                    </ul>
+                    <h4>事務局から</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">事務局からの各種ご案内（投稿論文募集、広告募集、協賛団体募集、会則、入会申込書、役員）</span><span class="a"></span><span class="p">p.76</span></li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+        <div class="decade" id="d2000">
+            <h3>2000年代<span class="decade-range">Vol.28〜37</span></h3>
+            <details class="issue" id="vol37-no-1">
+                <summary><span class="issue-vol">Vol.37 No.1</span><span class="issue-date">2009年</span><span class="issue-count">23件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭のことば</span><span class="a">会長 西村純</span><span class="p">p.1</span></li>
+                    </ul>
+                    <h4>回顧録</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">近藤石象 生誕100年</span><span class="a">近藤正勝</span><span class="p">p.4</span></li>
+                    </ul>
+                    <h4>ニュース・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤントニュース（国内、国外、訃報）</span><span class="a">編集委</span><span class="p">p.14</span></li>
+                        <li><span class="t">浮きもの三昧 2008-2009</span><span class="a">山川隆夫</span><span class="p">p.27</span></li>
+                        <li><span class="t">ツェッペリンNT 日本運航状況 2008～2009年</span><span class="a">佐々木義彦</span><span class="p">p.34</span></li>
+                        <li><span class="t">横浜港開港150周年記念 Y150 アースバルーン</span><span class="a">市吉三郎</span><span class="p">p.43</span></li>
+                        <li><span class="t">報告：米Airship Ventures Inc.社のZeppelin NT 4号船就航記念式典</span><span class="a">渡邊裕之</span><span class="p">p.46</span></li>
+                    </ul>
+                    <h4>論文・技術</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">日本初の飛行船内食</span><span class="a">藤森朗</span><span class="p">p.50</span></li>
+                        <li><span class="t">硬式飛行船の復活は夢ではない</span><span class="a">牧野光雄</span><span class="p">p.57</span></li>
+                        <li><span class="t">飛行船による太平洋横断について</span><span class="a">諏訪吉昭</span><span class="p">p.66</span></li>
+                        <li><span class="t">南極で気球をとばす</span><span class="a">西村純</span><span class="p">p.70</span></li>
+                        <li><span class="t">高運動性能を持つ模型飛行船</span><span class="a">岡本正人</span><span class="p">p.77</span></li>
+                        <li><span class="t">変形機構を有する室内飛行船の開発</span><span class="a">広瀬量平、今井陽介、石川拓司、山口隆美</span><span class="p">p.81</span></li>
+                        <li><span class="t">飛行船型魚ロボット「ナポレオン」の開発</span><span class="a">佐藤邦彦、柴哲、朴永鎰</span><span class="p">p.89</span></li>
+                        <li><span class="t">飛行船ロボット「K&amp;Y号」の製作について</span><span class="a">工藤悟、横山心美</span><span class="p">p.94</span></li>
+                        <li><span class="t">飛行船「飛燕」の開発と制御</span><span class="a">大越群士、今井太郎、佐藤智規、島崎廉、仁田洋平、山口俊也、池田貴幸</span><span class="p">p.99</span></li>
+                        <li><span class="t">第4回全日本学生室内飛行ロボットコンテスト参加報告</span><span class="a">淵山和祖、井沼亮平、和田直明、藤原真吾、中村爵宏</span><span class="p">p.103</span></li>
+                        <li><span class="t">第4回全日本室内学生飛行ロボットコンテストへの参加報告</span><span class="a">許業斌、厳奎徳、黄守鉉</span><span class="p">p.109</span></li>
+                        <li><span class="t">飛行船開発産業の創出</span><span class="a">草谷大郎、飯沼和正</span><span class="p">p.113</span></li>
+                    </ul>
+                    <h4>事務局から</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">事務局からの各種ご案内（投稿論文募集、広告募集、協賛団体募集、会則、入会申込書）</span><span class="a"></span><span class="p">p.127</span></li>
+                        <li><span class="t">平成20年度 大気球シンポジウム 目次</span><span class="a"></span><span class="p">p.133</span></li>
+                        <li><span class="t">堀内穣氏作品</span><span class="a"></span><span class="p">p.134</span></li>
+                        <li><span class="t">役員</span><span class="a"></span><span class="p">p.136</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol36-no-1">
+                <summary><span class="issue-vol">Vol.36 No.1</span><span class="issue-date">2008年</span><span class="issue-count">20件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭のことば</span><span class="a">会長 西村純</span><span class="p">p.1</span></li>
+                    </ul>
+                    <h4>回顧録</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤント事始め</span><span class="a">和田忠太</span><span class="p">p.3</span></li>
+                    </ul>
+                    <h4>ニュース・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤントニュース</span><span class="a">編集委</span><span class="p">p.8</span></li>
+                        <li><span class="t">神田道夫とスターライト号</span><span class="a">市吉三郎</span><span class="p">p.19</span></li>
+                        <li><span class="t">ツェッペリンNT 日本運航状況 2007～2008年</span><span class="a">佐々木義彦</span><span class="p">p.26</span></li>
+                        <li><span class="t">飛行船のまち・つちうらを目指して2008</span><span class="a">土浦ツェッペリン倶楽部</span><span class="p">p.32</span></li>
+                        <li><span class="t">第4回飛行船ロボットチャレンジコンテスト報告</span><span class="a">二上貴夫</span><span class="p">p.36</span></li>
+                    </ul>
+                    <h4>論文・技術</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ツェッペリン伯號の料理再現</span><span class="a">藤森朗</span><span class="p">p.39</span></li>
+                        <li><span class="t">西暦1929年8月「日本を飛んだツェッペリン伯号」その3</span><span class="a">堀内穣</span><span class="p">p.47</span></li>
+                        <li><span class="t">ツェッペリン飛行船を活用した「能登半島地震」被災地調査</span><span class="a">清田直紀、渡邊裕之、辻宏之、横田耕治</span><span class="p">p.59</span></li>
+                        <li><span class="t">飛行船の突風荷重について</span><span class="a">諏訪吉昭</span><span class="p">p.67</span></li>
+                        <li><span class="t">フラッピングバルーンについて</span><span class="a">諏訪吉昭</span><span class="p">p.70</span></li>
+                        <li><span class="t">自動高度制御システム搭載の飛行船開発</span><span class="a">引頭一樹、関口裕也、浅井英介、イアノフ・アレクサンデル・イゴレビッチ、ゴデウィタラナムディダチャンピカ、岡田悠図、杉田栄彦</span><span class="p">p.75</span></li>
+                        <li><span class="t">第三回全日本学生室内飛行ロボットコンテスト参加報告 防衛大学校航空宇宙工学科飛行船ロボット研究グループ</span><span class="a">宮田憲光、長谷くる実、石井佑佳、宮崎嵩大、石田貴弘、山崎武志</span><span class="p">p.86</span></li>
+                        <li><span class="t">飛行船型魚ロボットシステムの開発</span><span class="a">赤地慎太郎、大澤嘉代子、小松明浩、朴永鎰</span><span class="p">p.90</span></li>
+                        <li><span class="t">飛行船・ジョナサン号の制作について</span><span class="a">岩崎将太、八森久宜、安田聖吾</span><span class="p">p.94</span></li>
+                        <li><span class="t">飛行ロボット「さざなみ」の製作</span><span class="a">魚住哲也、稲谷一輝、山田隆広、黄守鉉、今村彰隆</span><span class="p">p.99</span></li>
+                        <li><span class="t">インドア飛行船 2号の製作</span><span class="a">清水達典、寺西真慧、村井秀紀、吉本竜太</span><span class="p">p.106</span></li>
+                        <li><span class="t">「K-Ship」製作記録</span><span class="a">栗田智博</span><span class="p">p.109</span></li>
+                    </ul>
+                    <h4>事務局から</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">事務局からの各種ご案内（投稿論文募集、広告募集、協賛団体募集、会則、入会申込書、役員）</span><span class="a"></span><span class="p">p.115</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol35-no-1">
+                <summary><span class="issue-vol">Vol.35 No.1</span><span class="issue-date">2007年</span><span class="issue-count">21件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭のことば</span><span class="a">会長 西村純</span><span class="p">p.1</span></li>
+                    </ul>
+                    <h4>追悼</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">幹事 冨永泰史さんを悼む</span><span class="a">和田忠太</span><span class="p">p.4</span></li>
+                        <li><span class="t">冨永泰史さんを偲ぶ</span><span class="a">渡邊裕之</span><span class="p">p.5</span></li>
+                    </ul>
+                    <h4>ニュース・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤントニュース</span><span class="a"></span><span class="p">p.10</span></li>
+                        <li><span class="t">ツェッペリンNT 日本就航状況 2006～2007年</span><span class="a">佐々木義彦</span><span class="p">p.20</span></li>
+                        <li><span class="t">飛行船が回遊する新しい観光都市への提案</span><span class="a">小野大和</span><span class="p">p.24</span></li>
+                        <li><span class="t">飛行船のまち・つちうらを目指して 近況報告（エアシップタウンつちうら協議会を組織）</span><span class="a">土浦ツェッペリン倶楽部</span><span class="p">p.28</span></li>
+                        <li><span class="t">浮きもの三昧 2007</span><span class="a">山川隆夫</span><span class="p">p.33</span></li>
+                        <li><span class="t">第3回飛行船ロボットコンテスト開催（情報処理学会）</span><span class="a">二上貴夫</span><span class="p">p.40</span></li>
+                    </ul>
+                    <h4>論文・技術</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">西暦1929年8月「日本を飛んだツェッペリン伯号」その2</span><span class="a">堀内穣</span><span class="p">p.43</span></li>
+                        <li><span class="t">スカイキャッチャーの開発</span><span class="a">山下修一、吉田誠</span><span class="p">p.57</span></li>
+                        <li><span class="t">第2回全日本室内学生飛行ロボットコンテスト（航空宇宙学会）への参加報告「BBB-1 じんべえ」制作記録</span><span class="a">萩岡龍一、伊藤一貴、鈴木広幸、後藤尚貴、橋口太一郎</span><span class="p">p.62</span></li>
+                        <li><span class="t">筑波大生による手作り飛行船への挑戦</span><span class="a">引頭一樹、森田華子、山口敬之、秋葉宗利、浅井英介、岡田悠図、古畑俊一郎</span><span class="p">p.70</span></li>
+                        <li><span class="t">飛行船型魚ロボットシステムの開発</span><span class="a">大澤嘉代子、朴永鎰、内田雅文</span><span class="p">p.78</span></li>
+                        <li><span class="t">飛行船 東日流（つがる）号の製作</span><span class="a">杉山裕樹、田中一真、中田勇介、若林巧</span><span class="p">p.82</span></li>
+                        <li><span class="t">ELLIPTICAL SHIP</span><span class="a">宮崎嵩大、梶川友介、石田貴弘、山崎武志</span><span class="p">p.85</span></li>
+                        <li><span class="t">硬式小型飛行船の設計</span><span class="a">末福久義</span><span class="p">p.89</span></li>
+                        <li><span class="t">小型飛行船の飛行特性に関する実験的研究</span><span class="a">大津広敬</span><span class="p">p.94</span></li>
+                        <li><span class="t">MDDロボットチャレンジ2006 開催報告</span><span class="a">二上貴夫、鷲崎弘宜、小林靖英、乾裕紀、大槻博之、仲久保正人、久保寺勇気、川縁幸平、羽田千織、三橋祐仁、沼里京介</span><span class="p">p.99</span></li>
+                    </ul>
+                    <h4>事務局から</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">冨永さん往年の作品記事</span><span class="a">電波実験社</span><span class="p">p.109</span></li>
+                        <li><span class="t">事務局からの各種ご案内（論文募集、広告募集、協賛団体募集、会則、入会申込書、役員）</span><span class="a"></span><span class="p">p.116</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol34-no-1">
+                <summary><span class="issue-vol">Vol.34 No.1</span><span class="issue-date">2006年</span><span class="issue-count">14件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭のことば</span><span class="a">会長 西村純</span><span class="p">p.1</span></li>
+                    </ul>
+                    <h4>ニュース</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">浮きもの三昧2006前半と、ツェッペリンNT鹿児島ハンガーイン2005</span><span class="a">山川隆夫</span><span class="p">p.3</span></li>
+                        <li><span class="t">ツェッペリンNT はじめての就航状況</span><span class="a">佐々木義彦</span><span class="p">p.14</span></li>
+                        <li><span class="t">復活した夢の飛行船「ツェッペリンNT号」</span><span class="a">湯木進悟</span><span class="p">p.20</span></li>
+                        <li><span class="t">飛行船のまち・つちうらを目指して 続報</span><span class="a">土浦ツェッペリン倶楽部</span><span class="p">p.31</span></li>
+                        <li><span class="t">ブイヤントニュース</span><span class="a">事務局</span><span class="p">p.37</span></li>
+                    </ul>
+                    <h4>論文</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">まぼろしの軟式飛行船NR-1の概要</span><span class="a">牧野光雄</span><span class="p">p.52</span></li>
+                        <li><span class="t">第一回全日本室内学生飛行ロボットコンテストへの参加報告</span><span class="a">森文秀、青木維志、飯島芳之、尾崎翔、久保清稔、高田浩平</span><span class="p">p.60</span></li>
+                        <li><span class="t">へりこうせん 概要</span><span class="a">久保清稔</span><span class="p">p.66</span></li>
+                        <li><span class="t">飛行船型クレーン・ロボット</span><span class="a">恩田昌彦、佐野政明</span><span class="p">p.70</span></li>
+                        <li><span class="t">多層膜構造気球の設計と試験</span><span class="a">井筒直樹、福家英之、飯嶋一征、松坂幸彦、並木道義、川崎朋実、瀬尾基治、鳥海道彦、山田和彦、齋藤芳隆、山上隆正、中田孝、松嶋清穂</span><span class="p">p.76</span></li>
+                        <li><span class="t">第45次南極地域観測隊によるクライオジェニックサンプラー回収気球実験</span><span class="a">菅原敏、橋田元、石戸谷重之、並木道義、飯嶋一征、森本真司、青木周司、本田秀之、井筒直樹、中澤高清、山内恭</span><span class="p">p.89</span></li>
+                        <li><span class="t">大型放球装置を使用した大気球の放球</span><span class="a">並木道義、松坂幸彦、鳥海道彦、内田右武、平山昇司、小松俊郎、本田秀之、井筒直樹、齋藤芳隆、太田隆正、山上隆正、廣澤春任、松本敏雄、兒玉康資、本間容博</span><span class="p">p.99</span></li>
+                    </ul>
+                    <h4>事務局から</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤント航空懇談会会則、入会申込書、役員</span><span class="a"></span><span class="p">p.109</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol33-no-1">
+                <summary><span class="issue-vol">Vol.33 No.1</span><span class="issue-date">2005年</span><span class="issue-count">13件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭のことば</span><span class="a">会長 西村純</span><span class="p">p.1</span></li>
+                    </ul>
+                    <h4>ニュース</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ツェッペリンNT 日本到着</span><span class="a">佐々木義彦</span><span class="p">p.4</span></li>
+                        <li><span class="t">ツェッペリンNT（Yokoso!Japan）のフライトカバー</span><span class="a">立川賢一</span><span class="p">p.9</span></li>
+                        <li><span class="t">一つの空、二隻の船（ツェッペリンNTとNissenチョッピー号）</span><span class="a">山川隆夫</span><span class="p">p.13</span></li>
+                        <li><span class="t">飛行船見学会感想</span><span class="a">大畑未来</span><span class="p">p.26</span></li>
+                        <li><span class="t">所沢と飛行船 ― 歴史散歩</span><span class="a">柴田眞</span><span class="p">p.27</span></li>
+                        <li><span class="t">西暦1929年8月「日本を飛んだツェッペリン伯号」その1</span><span class="a">堀内穣</span><span class="p">p.33</span></li>
+                        <li><span class="t">続・未知への群像（わが師、わが友、わが子弟）</span><span class="a">西村純</span><span class="p">p.44</span></li>
+                    </ul>
+                    <h4>論文</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">B500型気球の放球と飛翔</span><span class="a">井筒直樹、並木道義、鳥海道彦、松坂幸彦、川崎朋実、飯嶋一征、平山昇司、瀬尾基治、斎藤芳隆、山上隆正、松嶋清穂</span><span class="p">p.49</span></li>
+                        <li><span class="t">南極で気球を揚げる</span><span class="a">並木道義</span><span class="p">p.61</span></li>
+                        <li><span class="t">厚い翼型を用いたグライダーバルーンの飛行シミュレーション</span><span class="a">小川欽也、返町直輝、長尾敬智</span><span class="p">p.70</span></li>
+                    </ul>
+                    <h4>事務局から</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤントニュース</span><span class="a"></span><span class="p">p.76</span></li>
+                        <li><span class="t">事務局からの各種ご案内（論文募集、広告募集、協賛団体募集、バックナンバーの頒布、会則、入会申込書、役員）</span><span class="a"></span><span class="p">p.91</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol32-no-1">
+                <summary><span class="issue-vol">Vol.32 No.1</span><span class="issue-date">2004年</span><span class="issue-count">15件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭のことば</span><span class="a">会長 西村純</span><span class="p">p.1</span></li>
+                    </ul>
+                    <h4>ニュース</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">（株）日本飛行船、Zeppelin N07運航開始 Yokoso! Japan号</span><span class="a">渡邊裕之</span><span class="p">p.7</span></li>
+                        <li><span class="t">飛行船のまち・つちうらを目指して</span><span class="a">土浦ツェッペリン倶楽部</span><span class="p">p.15</span></li>
+                        <li><span class="t">ツェッペリン技術社のステレオグラム</span><span class="a"></span><span class="p">p.18</span></li>
+                        <li><span class="t">ニッセン“ちょっといいな”飛行船チャリティーキャンペーン</span><span class="a"></span><span class="p">p.20</span></li>
+                        <li><span class="t">2004年Nissen「チョッピー号」を追って</span><span class="a">山川隆夫</span><span class="p">p.25</span></li>
+                        <li><span class="t">JAXA成層圏プラットフォームの定点滞空試験機を公開</span><span class="a"></span><span class="p">p.30</span></li>
+                        <li><span class="t">海外ニュース</span><span class="a"></span><span class="p">p.36</span></li>
+                    </ul>
+                    <h4>記録・技術・論文</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">日本でのプラスチック気球発展の歴史（2）</span><span class="a">西村純</span><span class="p">p.40</span></li>
+                        <li><span class="t">高度50km以上を目指す気球の研究</span><span class="a">山上隆正</span><span class="p">p.44</span></li>
+                        <li><span class="t">グライダーバルーンの飛行シミュレーション</span><span class="a">小川欽也、平山将司</span><span class="p">p.48</span></li>
+                        <li><span class="t">TOPOLOGICALな情報による飛行船型ロボットの屋内ナビゲーション</span><span class="a">小林宏</span><span class="p">p.52</span></li>
+                    </ul>
+                    <h4>事務局から</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">書籍紹介</span><span class="a"></span><span class="p">p.56</span></li>
+                        <li><span class="t">新聞記事より</span><span class="a"></span><span class="p">p.58</span></li>
+                        <li><span class="t">事務局からの各種ご案内（論文募集、広告募集、協賛団体募集、バックナンバーの頒布、会則、入会申込書、役員）</span><span class="a"></span><span class="p">p.60</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol31-no-1">
+                <summary><span class="issue-vol">Vol.31 No.1</span><span class="issue-date">2003年</span><span class="issue-count">9件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭のことば</span><span class="a">会長 西村純</span><span class="p">p.1</span></li>
+                    </ul>
+                    <h4>ニュース</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤントニュース</span><span class="a"></span><span class="p">p.6</span></li>
+                        <li><span class="t">書籍紹介</span><span class="a"></span><span class="p">p.22</span></li>
+                        <li><span class="t">新聞記事より</span><span class="a"></span><span class="p">p.24</span></li>
+                    </ul>
+                    <h4>記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">飛行船事業と空港計画について その2</span><span class="a">清田直紀</span><span class="p">p.27</span></li>
+                        <li><span class="t">まぼろしの軟式飛行船NR-1の顛末記（後編）</span><span class="a">牧野光雄</span><span class="p">p.32</span></li>
+                        <li><span class="t">あなたもできる スカイシップ600</span><span class="a">堀内穣</span><span class="p">p.36</span></li>
+                        <li><span class="t">飛行船技術ノート No.02</span><span class="a">草谷大郎</span><span class="p">p.40</span></li>
+                    </ul>
+                    <h4>事務局から</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">事務局からの各種ご案内（論文募集、広告募集、協賛団体募集、依託事業募集、会誌バックナンバーの頒布、資料閲覧と複写サービス、会則、入会申込書、役員）</span><span class="a"></span><span class="p">p.42</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol30-no-2">
+                <summary><span class="issue-vol">Vol.30 No.2</span><span class="issue-date">2002年</span><span class="issue-count">15件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭のことば</span><span class="a">会長 西村純</span><span class="p">p.1</span></li>
+                    </ul>
+                    <h4>作品・趣味</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">グッドイヤー飛行船のフライトカバー</span><span class="a">伊藤裕介</span><span class="p">p.3</span></li>
+                        <li><span class="t">模型飛行船の製作</span><span class="a">堀内穣</span><span class="p">p.8</span></li>
+                    </ul>
+                    <h4>記録</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">日本でのプラスチック気球発展の歴史（1）</span><span class="a">西村純</span><span class="p">p.13</span></li>
+                        <li><span class="t">まぼろしの軟式飛行船NR-1の顛末記（前編）</span><span class="a">牧野光雄</span><span class="p">p.19</span></li>
+                    </ul>
+                    <h4>論文・技術</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">飛行船事業と空港計画について その1</span><span class="a">清田直紀</span><span class="p">p.23</span></li>
+                        <li><span class="t">想定される東海地震と飛行船の利用</span><span class="a">和田忠太</span><span class="p">p.28</span></li>
+                        <li><span class="t">低高度小型飛行船の自律誘導制御の検討</span><span class="a">小原伸哉</span><span class="p">p.31</span></li>
+                        <li><span class="t">飛行船技術ノート No.01</span><span class="a">草谷大郎</span><span class="p">p.36</span></li>
+                    </ul>
+                    <h4>ニュース</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤントニュース</span><span class="a"></span><span class="p">p.38</span></li>
+                        <li><span class="t">フォセット世界を征服</span><span class="a">市吉三郎</span><span class="p">p.40</span></li>
+                        <li><span class="t">株式会社日本飛行船</span><span class="a">NAC事業部 北角</span><span class="p">p.43</span></li>
+                        <li><span class="t">書籍紹介</span><span class="a"></span><span class="p">p.45</span></li>
+                        <li><span class="t">新聞記事より</span><span class="a"></span><span class="p">p.46</span></li>
+                    </ul>
+                    <h4>事務局から</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">事務局からの各種ご案内（論文募集、広告募集、協賛団体募集、依託事業募集、会誌バックナンバーの頒布、資料閲覧と複写サービス、会則、入会申込書、役員）</span><span class="a"></span><span class="p">p.53</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol30-no-1">
+                <summary><span class="issue-vol">Vol.30 No.1</span><span class="issue-date">2002年</span><span class="issue-count">10件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭言</span><span class="a">会長 西村純</span><span class="p">p.2</span></li>
+                        <li><span class="t">特別会員 籏智良夫氏を悼む</span><span class="a">和田忠太</span><span class="p">p.3</span></li>
+                    </ul>
+                    <h4>速報</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">宇宙科学研究所、国産成層圏気球で高度53kmの世界記録を樹立</span><span class="a">山上隆正</span><span class="p">p.4</span></li>
+                    </ul>
+                    <h4>論文・技術</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">新たな社会を先導する飛行船産業創造プロジェクト概要</span><span class="a">草谷大郎、飯沼和正</span><span class="p">p.8</span></li>
+                        <li><span class="t">テロに対抗するバトルブリンプ構想</span><span class="a">和田忠太</span><span class="p">p.19</span></li>
+                        <li><span class="t">輸送用の新軟式飛行船案／飛行船の体積・表面積の回転楕円体近似計算法</span><span class="a">安東茂典</span><span class="p">p.23</span></li>
+                        <li><span class="t">三大利点を持つ新密封型軟式熱空気飛行船</span><span class="a">安東茂典、林雅彦、平岡克巳</span><span class="p">p.29</span></li>
+                        <li><span class="t">成層圏プラットフォーム飛行船開発の概要</span><span class="a">江口邦久</span><span class="p">p.32</span></li>
+                    </ul>
+                    <h4>ニュース／他</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤントニュース（成層圏有人気球挑戦、カルゴリフター社／他）</span><span class="a">市吉三郎、草谷大郎</span><span class="p">p.44</span></li>
+                        <li><span class="t">事務局からの各種ご案内（論文募集、会誌掲載広告募集、協賛団体募集、依託事業募集、会誌バックナンバー頒布、資料閲覧と複写サービス、会則、一般広告、入会申込書、役員）</span><span class="a"></span><span class="p">p.52</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol29">
+                <summary><span class="issue-vol">Vol.29</span><span class="issue-date">2001年</span><span class="issue-count">31件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭言</span><span class="a">会長 西村純</span><span class="p">p.4</span></li>
+                        <li><span class="t">籏智さんを訪ねる</span><span class="a">事務局長 市吉三郎</span><span class="p">p.6</span></li>
+                    </ul>
+                    <h4>関根仁さん永眠</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">関根さんの思いで</span><span class="a">西村純</span><span class="p">p.9</span></li>
+                        <li><span class="t">関根さんありがとう</span><span class="a">草谷大郎</span><span class="p">p.10</span></li>
+                    </ul>
+                    <h4>論文・技術</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">水蒸気を浮力とした気球と飛行船</span><span class="a">トーマス・グッディ（訳／美藤志州）</span><span class="p">p.15</span></li>
+                        <li><span class="t">ジャンピングバルーン再現</span><span class="a">小川欽也、草薙考司、藤本卓</span><span class="p">p.22</span></li>
+                        <li><span class="t">有翼熱気球について</span><span class="a">諏訪吉昭</span><span class="p">p.28</span></li>
+                        <li><span class="t">昆虫の視覚による帰巣行動を参考にした飛行ロボットのナビゲーション</span><span class="a">小林宏</span><span class="p">p.34</span></li>
+                        <li><span class="t">英国の地雷探査プロジェクト「マインシーカー」について</span><span class="a">澤井丈夫、草谷大郎</span><span class="p">p.43</span></li>
+                        <li><span class="t">低層観測用小型飛行船の開発 ―動的流体力の推定―</span><span class="a">後藤昇弘、山崎武志</span><span class="p">p.51</span></li>
+                        <li><span class="t">大型飛行船の開発</span><span class="a">和田忠太</span><span class="p">p.56</span></li>
+                        <li><span class="t">飛行船設計時におけるヘリウム浮力推定</span><span class="a">草谷大郎、藤井裕矩</span><span class="p">p.61</span></li>
+                        <li><span class="t">テザー子衛星の姿勢運動に関する気球を用いた地上実験</span><span class="a">藤井裕矩、平良亘、渡部武夫、Pavel Trivailo</span><span class="p">p.71</span></li>
+                        <li><span class="t">超薄型高高度気球の開発II</span><span class="a">斎藤芳隆、松阪幸彦、並木道義、鳥海道彦、横田力男、太田茂雄、山上隆正、市村晃司、松島清穂、野沢聡</span><span class="p">p.76</span></li>
+                        <li><span class="t">高い耐圧性を有する気球の設計原理と飛翔テスト</span><span class="a">井筒直樹、矢島信之、太田茂雄、本田秀之、黒河治久、松島清穂</span><span class="p">p.80</span></li>
+                        <li><span class="t">気球飛行船の皮膜材料</span><span class="a">南宏和</span><span class="p">p.87</span></li>
+                        <li><span class="t">三陸大気球観測所への風向・風速測定用ドップラー音波レーダーの設営</span><span class="a">並木道義、松阪幸彦、鳥海道彦、本田秀之、井筒直樹、斎藤芳隆、太田茂雄、山上隆正、松本敏雄、廣澤春任</span><span class="p">p.93</span></li>
+                    </ul>
+                    <h4>ノート</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">男はつらいよ。飛行船もつらいよ。</span><span class="a">竹田平八</span><span class="p">p.98</span></li>
+                        <li><span class="t">ツェッペリン号100年祭記念式典に参加して（その1）</span><span class="a">渡邊裕之</span><span class="p">p.104</span></li>
+                        <li><span class="t">ツェッペリン号100年祭記念式典に参加して（その2）</span><span class="a">冨永泰史</span><span class="p">p.109</span></li>
+                        <li><span class="t">ツェッペリン倶楽部（土浦）の活動報告</span><span class="a">小城英昭、堀越恒夫</span><span class="p">p.111</span></li>
+                        <li><span class="t">熱気球によるヒマラヤ越え</span><span class="a">神田道夫</span><span class="p">p.120</span></li>
+                    </ul>
+                    <h4>ニュース</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤントニュース</span><span class="a">市吉三郎</span><span class="p">p.125</span></li>
+                        <li><span class="t">ブライアン・ジョーンズ（オービターIIIパイロット）</span><span class="a">市吉三郎</span><span class="p">p.129</span></li>
+                        <li><span class="t">小型化スターリング・エンジンを装備した模型飛行機</span><span class="a">日本航空協会</span><span class="p">p.131</span></li>
+                        <li><span class="t">新聞記事より</span><span class="a">草谷大郎</span><span class="p">p.134</span></li>
+                    </ul>
+                    <h4>事務局から</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤント航空懇談会からの各種ご案内（論文募集、会誌への広告募集、協賛団体募集、依託事業募集、会誌バックナンバーの頒布、資料閲覧と複写サービス）</span><span class="a"></span><span class="p">p.142</span></li>
+                        <li><span class="t">ブイヤント航空懇談会会則</span><span class="a"></span><span class="p">p.145</span></li>
+                        <li><span class="t">入会申込書</span><span class="a"></span><span class="p">p.147</span></li>
+                        <li><span class="t">役員</span><span class="a"></span><span class="p">p.149</span></li>
+                        <li><span class="t">特設ブイヤントギャラリー</span><span class="a">絵／文 渡辺裕之</span><span class="p">p.14, 92, 97, 124, 128, 141</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol28">
+                <summary><span class="issue-vol">Vol.28</span><span class="issue-date">2000年</span><span class="issue-count">27件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">世紀末に一言</span><span class="a">会長 西村純</span><span class="p">p.4</span></li>
+                    </ul>
+                    <h4>気球</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">スーパープレッシャー気球の開発について</span><span class="a">矢島信之</span><span class="p">p.6</span></li>
+                        <li><span class="t">スーパープレッシャー気球の飛翔試験</span><span class="a">井筒直樹、太田茂雄、本田秀之、山上隆正、矢島信之、松島清穂</span><span class="p">p.11</span></li>
+                        <li><span class="t">大型気球放球装置</span><span class="a">並木道義、松坂幸彦、鳥海道彦、内田右武、平山昇司、小松俊郎、本田秀之、井筒直樹、斎藤芳隆、太田茂雄、山上隆正、廣澤春任、松本敏雄、兒玉康資、本間容博</span><span class="p">p.15</span></li>
+                        <li><span class="t">三陸大気球観測所放球場拡張および気球組立室増設</span><span class="a">並木道義、松坂幸彦、鳥海道彦、本田秀之、井筒直樹、斎藤芳隆、太田茂雄、山上隆正、矢島信之、廣澤春任、槙野文命</span><span class="p">p.19</span></li>
+                        <li><span class="t">シグナルバルーンの開発</span><span class="a">山下修一</span><span class="p">p.23</span></li>
+                        <li><span class="t">グライダーバルーンの開発</span><span class="a">小川欽也</span><span class="p">p.26</span></li>
+                        <li><span class="t">大空を飛んだ高校生が作った熱気球</span><span class="a">古沢祐一</span><span class="p">p.33</span></li>
+                        <li><span class="t">夢の熱飛行船と私</span><span class="a">熊井貞夫</span><span class="p">p.41</span></li>
+                    </ul>
+                    <h4>飛行船</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">低層観測用小型飛行船の開発</span><span class="a">後藤昇弘、山崎武志</span><span class="p">p.43</span></li>
+                        <li><span class="t">成層圏飛行船の研究 ―追跡管制システムの概念検討―</span><span class="a">田保則夫</span><span class="p">p.50</span></li>
+                        <li><span class="t">成層圏飛行船の研究 ―運用に関する技術的課題―</span><span class="a">丸橋正之</span><span class="p">p.54</span></li>
+                        <li><span class="t">成層圏飛行船の研究 ―成層圏飛行船の設計および飛行の原理―</span><span class="a">柴田眞</span><span class="p">p.58</span></li>
+                        <li><span class="t">ラジコン飛行船製作記</span><span class="a">東郁夫</span><span class="p">p.62</span></li>
+                    </ul>
+                    <h4>LTA技術情報</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">海外気球事情</span><span class="a">矢島信之</span><span class="p">p.65</span></li>
+                        <li><span class="t">「黒ヒョウ部隊」の気球技術</span><span class="a">和田忠太</span><span class="p">p.69</span></li>
+                        <li><span class="t">カーゴリフターとハミルトンの飛行船</span><span class="a">草谷大郎</span><span class="p">p.75</span></li>
+                        <li><span class="t">熱飛行船の新しい可能性</span><span class="a">林雅彦</span><span class="p">p.83</span></li>
+                    </ul>
+                    <h4>ニュース</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤントニュース</span><span class="a">市吉三郎、草谷大郎</span><span class="p">p.91</span></li>
+                        <li><span class="t">1999年発行のLTA切手</span><span class="a">伊藤裕介</span><span class="p">p.97</span></li>
+                        <li><span class="t">出版物紹介</span><span class="a">和田忠太</span><span class="p">p.99</span></li>
+                        <li><span class="t">新聞記事より</span><span class="a">草谷大郎、市吉三郎</span><span class="p">p.100</span></li>
+                        <li><span class="t">道路交通管理への飛行船利用</span><span class="a">土木研究所</span><span class="p">p.108</span></li>
+                    </ul>
+                    <h4>事務局から</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤント航空懇談会会則</span><span class="a"></span><span class="p">p.109</span></li>
+                        <li><span class="t">論文募集</span><span class="a"></span><span class="p">p.111</span></li>
+                        <li><span class="t">入会申込書</span><span class="a"></span><span class="p">p.113</span></li>
+                        <li><span class="t">役員</span><span class="a"></span><span class="p">p.115</span></li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+        <div class="decade" id="d1990">
+            <h3>1990年代<span class="decade-range">Vol.17〜27</span></h3>
+            <details class="issue" id="vol27">
+                <summary><span class="issue-vol">Vol.27</span><span class="issue-date">1999年</span><span class="issue-count">24件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">21世紀への展望</span><span class="a">西村純</span><span class="p">p.4</span></li>
+                    </ul>
+                    <h4>論文・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">世界一周気球</span><span class="a">市吉三郎</span><span class="p">p.6</span></li>
+                        <li><span class="t">高度4万メートルを目指すRe/Maxの周回計画</span><span class="a">和田忠太</span><span class="p">p.12</span></li>
+                        <li><span class="t">世界一周気球の歴史</span><span class="a">市吉三郎</span><span class="p">p.20</span></li>
+                        <li><span class="t">BT120-1号成層圏科学気球飛翔試験</span><span class="a">松坂幸彦、並木道義、太田茂雄、山上隆正、広澤春任、槙野文命</span><span class="p">p.29</span></li>
+                        <li><span class="t">自然型気球の基本特性 ―高耐圧気球実現のための再検討と新しい設計・製作法の試み―</span><span class="a">矢島信之</span><span class="p">p.39</span></li>
+                        <li><span class="t">ジャンピングバルーンの新しい発展</span><span class="a">小川欽也</span><span class="p">p.43</span></li>
+                        <li><span class="t">繋留ガス気球の概要と運用制限事項の考察</span><span class="a">草谷大郎</span><span class="p">p.51</span></li>
+                        <li><span class="t">飛行船型気球を用いた交通流計測のための動画像解析手法</span><span class="a">武田浩志、森大、瀬戸島政博、俵秀樹、梅田俊夫</span><span class="p">p.58</span></li>
+                        <li><span class="t">宇宙に飛び出す飛行船（その後）</span><span class="a">牧野光雄、川島孝幸、武藤智康</span><span class="p">p.62</span></li>
+                        <li><span class="t">LTA型成層圏プラットフォームの開発について</span><span class="a">恩田昌彦</span><span class="p">p.66</span></li>
+                        <li><span class="t">九州大学プロジェクト</span><span class="a">飯沼和正</span><span class="p">p.71</span></li>
+                        <li><span class="t">円錐型熱気球が、日本の空を飛ぶ日も近い</span><span class="a">久保常祐、熊井貞夫</span><span class="p">p.74</span></li>
+                        <li><span class="t">商業用飛行船は日本では不向きか</span><span class="a">竹田平八</span><span class="p">p.77</span></li>
+                        <li><span class="t">A-150（101）の活用事例</span><span class="a">草谷大郎</span><span class="p">p.81</span></li>
+                        <li><span class="t">フリードリヒスハーフェン再訪</span><span class="a">天沼春樹</span><span class="p">p.84</span></li>
+                        <li><span class="t">風船・気球・バルーン大空の世界</span><span class="a">近藤正勝</span><span class="p">p.87</span></li>
+                    </ul>
+                    <h4>ニュース</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤントニュース</span><span class="a">市吉三郎</span><span class="p">p.93</span></li>
+                        <li><span class="t">成層圏プラットフォーム飛行船計画</span><span class="a">科技庁・郵政省</span><span class="p">p.99</span></li>
+                        <li><span class="t">故山崎高明氏の名誉回復を願って</span><span class="a">飯沼和正</span><span class="p">p.113</span></li>
+                        <li><span class="t">新刊案内</span><span class="a"></span><span class="p">p.116</span></li>
+                        <li><span class="t">新聞記事より</span><span class="a"></span><span class="p">p.118</span></li>
+                    </ul>
+                    <h4>事務局から</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤント航空懇談会会則</span><span class="a"></span><span class="p">p.124</span></li>
+                        <li><span class="t">入会申込書</span><span class="a"></span><span class="p">p.126</span></li>
+                    </ul>
+                </div>
+            </details>
+            <div class="issue issue-missing"><span class="issue-vol">Vol.26</span><span class="issue-count">目次は現在整理中です</span></div>
+            <details class="issue" id="vol25">
+                <summary><span class="issue-vol">Vol.25</span><span class="issue-date">1998年5月</span><span class="issue-count">15件</span></summary>
+                <div class="issue-body">
+                    <h4>研究報告ほか</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ごあいさつ</span><span class="a">西村純</span><span class="p">p.4</span></li>
+                        <li><span class="t">BT120-1 気球 飛翔性能試験報告書</span><span class="a">並木道義</span><span class="p">p.6</span></li>
+                        <li><span class="t">”サンヨー・ブリンプ”就航</span><span class="a">草谷大郎</span><span class="p">p.25</span></li>
+                        <li><span class="t">ヒンデンブルグ号事故の原因追究</span><span class="a">和田忠太</span><span class="p">p.27</span></li>
+                        <li><span class="t">最近世界の飛行船1998</span><span class="a">ブイヤント航空懇談会 情報活性化プロジェクト</span><span class="p">p.34</span></li>
+                        <li><span class="t">ジャンピング バルーンの動特性</span><span class="a">小川欽也</span><span class="p">p.38</span></li>
+                        <li><span class="t">遠隔操縦飛行船の最小化</span><span class="a">草谷大郎</span><span class="p">p.47</span></li>
+                        <li><span class="t">宇宙に飛び出す飛行船</span><span class="a">牧野光雄</span><span class="p">p.49</span></li>
+                        <li><span class="t">日本の飛行船・気球の”あゆみ”</span><span class="a">関根仁</span><span class="p">p.51</span></li>
+                        <li><span class="t">もうひとつのツェッペリン博物館 － ３つのツェッペリン博物館 －</span><span class="a">草谷大郎</span><span class="p">p.54</span></li>
+                        <li><span class="t">エネルギー自立型ソーラー飛行船の概念設計</span><span class="a">大内一之</span><span class="p">p.60</span></li>
+                        <li><span class="t">ラジコン熱気球</span><span class="a">市吉三郎</span><span class="p">p.64</span></li>
+                        <li><span class="t">ツェッペリンNT型飛行船 LZ-N07</span><span class="a">草谷大郎</span><span class="p">p.66</span></li>
+                    </ul>
+                    <h4>ニュース</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">LTA</span><span class="a"></span><span class="p">p.80</span></li>
+                        <li><span class="t">新聞スクラップ</span><span class="a"></span><span class="p">p.86</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol24">
+                <summary><span class="issue-vol">Vol.24</span><span class="issue-date">1997年5月</span><span class="issue-count">23件</span></summary>
+                <div class="issue-body">
+                    <h4>研究報告ほか</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ご挨拶</span><span class="a">西村純</span><span class="p">p.4</span></li>
+                        <li><span class="t">大型気球用繊維強化膜について</span><span class="a">南宏和、瀬川信也</span><span class="p">p.6</span></li>
+                        <li><span class="t">一人乗りウルトラ飛行船の開発</span><span class="a">草谷大郎</span><span class="p">p.13</span></li>
+                        <li><span class="t">超大型硬式飛行船”麗峰”</span><span class="a">牧野光雄、川島孝幸</span><span class="p">p.22</span></li>
+                        <li><span class="t">気球による世界一周プロジェクトの現状</span><span class="a">市吉三郎</span><span class="p">p.27</span></li>
+                        <li><span class="t">高空飛行船の出現</span><span class="a">和田忠太</span><span class="p">p.34</span></li>
+                        <li><span class="t">ツェッペリンNT</span><span class="a">市吉三郎</span><span class="p">p.39</span></li>
+                        <li><span class="t">低層リモートセンシング飛行船(RPA)の開発</span><span class="a">草谷大郎</span><span class="p">p.45</span></li>
+                        <li><span class="t">成層圏プラットフォームと地球環境保全</span><span class="a">恩田昌彦</span><span class="p">p.47</span></li>
+                        <li><span class="t">奇想天外な宇宙用の飛行船</span><span class="a">和田忠太</span><span class="p">p.55</span></li>
+                        <li><span class="t">コミューター輸送用飛行船(LTA)</span><span class="a">安東茂典</span><span class="p">p.61</span></li>
+                        <li><span class="t">ライトシップ A-150</span><span class="a">市吉三郎</span><span class="p">p.76</span></li>
+                        <li><span class="t">新有人飛行船会社が誕生</span><span class="a">富永康史</span><span class="p">p.80</span></li>
+                        <li><span class="t">ゴム動力ミニ飛行船の作り方</span><span class="a">和田忠太</span><span class="p">p.81</span></li>
+                        <li><span class="t">1992年度南極周回気球実験 (宇宙科学研究所報告第32号)</span><span class="a">並木道義</span><span class="p">p.84</span></li>
+                        <li><span class="t">琵琶湖プロジェクト'95報告</span><span class="a">京都大学 琵琶湖プロジェクトチーム</span><span class="p">p.104</span></li>
+                        <li><span class="t">ツェッペリン再び</span><span class="a">天沼春樹</span><span class="p">p.122</span></li>
+                    </ul>
+                    <h4>ニュース</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">LTA 文献書誌</span><span class="a">草谷大郎</span><span class="p">p.128</span></li>
+                        <li><span class="t">飛行船切手</span><span class="a">伊藤裕介</span><span class="p">p.133</span></li>
+                        <li><span class="t">ブイヤントニュース</span><span class="a"></span><span class="p">p.134</span></li>
+                        <li><span class="t">高度新記録</span><span class="a"></span><span class="p">p.136</span></li>
+                        <li><span class="t">マルチメディア通信</span><span class="a"></span><span class="p">p.138</span></li>
+                        <li><span class="t">現在飛んでいる飛行船</span><span class="a"></span><span class="p">p.139</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol23">
+                <summary><span class="issue-vol">Vol.23</span><span class="issue-date">1996年5月</span><span class="issue-count">20件</span></summary>
+                <div class="issue-body">
+                    <h4>研究報告ほか</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">工学研究について思うこと－発想の転換と新しい科学</span><span class="a">西村純</span><span class="p">p.4</span></li>
+                        <li><span class="t">”硬式飛行船開発計画”</span><span class="a">渡辺裕之</span><span class="p">p.9</span></li>
+                        <li><span class="t">超大型硬式旅客飛行船”富岳”関連メモ</span><span class="a">草谷大郎</span><span class="p">p.11</span></li>
+                        <li><span class="t">硬式飛行船の”大きさ”について</span><span class="a">和田忠太</span><span class="p">p.14</span></li>
+                        <li><span class="t">手作りの硬式飛行計画</span><span class="a">和田忠太</span><span class="p">p.19</span></li>
+                        <li><span class="t">ツェッペリン飛行船 LZ NT07 の概要について</span><span class="a">富永康史</span><span class="p">p.23</span></li>
+                        <li><span class="t">硬式飛行船の復活</span><span class="a">山康博</span><span class="p">p.30</span></li>
+                        <li><span class="t">野望も燃え尽きる</span><span class="a">山康博</span><span class="p">p.35</span></li>
+                        <li><span class="t">熱気球の先に見えるもの</span><span class="a">佐々木義彦</span><span class="p">p.39</span></li>
+                        <li><span class="t">大空への夢</span><span class="a">内藤晃</span><span class="p">p.42</span></li>
+                        <li><span class="t">ＭＡＭＢＯＷ ３</span><span class="a">草谷大郎</span><span class="p">p.48</span></li>
+                        <li><span class="t">文部省宇宙科学研究所三陸大気球観測所 平成7年度第2次大気球実験見学報告および大気球システム技術の概要</span><span class="a">草谷大郎</span><span class="p">p.59</span></li>
+                        <li><span class="t">熱気球滞空時間記録達成</span><span class="a">市吉三郎</span><span class="p">p.77</span></li>
+                        <li><span class="t">飛行船郵便</span><span class="a">伊藤裕介</span><span class="p">p.86</span></li>
+                        <li><span class="t">プロジェクトチーム報告”ツェッペリンをつくろう会”</span><span class="a">和田忠太</span><span class="p">p.93</span></li>
+                    </ul>
+                    <h4>ニュース</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">訃報 ”追悼 田中新造氏”／”長沢武助さん逝く”</span><span class="a">天沼春樹、和田忠太</span><span class="p">p.96</span></li>
+                        <li><span class="t">日本飛行船事業（株）休眠へ</span><span class="a"></span><span class="p">p.101</span></li>
+                        <li><span class="t">出版物紹介 ”気球の夢”／”風船爆弾 中学生が翻訳”</span><span class="a"></span><span class="p">p.103</span></li>
+                        <li><span class="t">メディア(新聞・雑誌クリップ)より</span><span class="a"></span><span class="p">p.105</span></li>
+                        <li><span class="t">博物館紹介</span><span class="a"></span><span class="p">p.115</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol22">
+                <summary><span class="issue-vol">Vol.22</span><span class="issue-date">1995年4月</span><span class="issue-count">21件</span></summary>
+                <div class="issue-body">
+                    <h4>第1章 研究報告ほか</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">会長挨拶</span><span class="a">西村純</span><span class="p">p.2</span></li>
+                        <li><span class="t">世界の気球情勢</span><span class="a">西村純</span><span class="p">p.3</span></li>
+                        <li><span class="t">飛行船の離着陸性能向上プログラム</span><span class="a">小倉理一、橋詰泰久</span><span class="p">p.12</span></li>
+                        <li><span class="t">長距離飛行に広がる加熱式浮力調節</span><span class="a">和田忠太</span><span class="p">p.17</span></li>
+                        <li><span class="t">”一人乗り”気球で太平洋横断</span><span class="a">和田忠太</span><span class="p">p.23</span></li>
+                        <li><span class="t">超大型飛行船”富嶽”</span><span class="a">牧野光雄</span><span class="p">p.30</span></li>
+                        <li><span class="t">耐風性の良好なハイブリッドLTA航空機の研究</span><span class="a">木村春夫</span><span class="p">p.35</span></li>
+                        <li><span class="t">”硬式大型船研究会”の呼びかけ</span><span class="a">和田忠太</span><span class="p">p.53</span></li>
+                        <li><span class="t">豪華大型飛行船の開発</span><span class="a">佐々木義彦</span><span class="p">p.54</span></li>
+                        <li><span class="t">ブイヤント航空懇談会活性化プロジェクト(案)</span><span class="a">草谷大郎</span><span class="p">p.57</span></li>
+                        <li><span class="t">産業用遠隔操縦無人飛行船を考える</span><span class="a">草谷大郎</span><span class="p">p.67</span></li>
+                        <li><span class="t">産業用ラジコン電波</span><span class="a">草谷大郎</span><span class="p">p.73</span></li>
+                        <li><span class="t">水素を用いた半硬式長期滞留飛行船の特許</span><span class="a">中田和男</span><span class="p">p.76</span></li>
+                        <li><span class="t">飛行船免許を取るまで</span><span class="a">福島有希子</span><span class="p">p.80</span></li>
+                    </ul>
+                    <h4>第2章 メディア (本／新聞／ビデオ)より</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">”ヒンデンブルグ － 偉大な飛行船時代の再現” 紹介にあたって</span><span class="a">渡辺裕之</span><span class="p">p.82</span></li>
+                        <li><span class="t">ビクターアレンのシドニー改造計画</span><span class="a">天沼春樹</span><span class="p">p.86</span></li>
+                        <li><span class="t">本の紹介 ”われら、創造の世紀へ”（飯沼和正 著）／”メカニズム解剖図鑑”・”からくり散歩”（和田忠太 著）／”飛行船物語”（天沼春樹 著）</span><span class="a"></span><span class="p">p.89</span></li>
+                        <li><span class="t">"ＡＩＲＳＨＩＰ”抜粋</span><span class="a">市吉三郎</span><span class="p">p.96</span></li>
+                        <li><span class="t">一人乗りモーターパラバルン</span><span class="a"></span><span class="p">p.102</span></li>
+                        <li><span class="t">新聞ビデオの紹介ほか</span><span class="a"></span><span class="p">p.104</span></li>
+                        <li><span class="t">前 斉藤進六会長をしのんで</span><span class="a"></span><span class="p">p.109</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol21">
+                <summary><span class="issue-vol">Vol.21</span><span class="issue-date">1994年4月</span><span class="issue-count">13件</span></summary>
+                <div class="issue-body">
+                    <h4>第1章 研究報告ほか</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">惑星気球について</span><span class="a">西村純</span><span class="p">p.2</span></li>
+                        <li><span class="t">LTA T-100-4 のキャビン構造の検討</span><span class="a">吉田宗明、森田忠</span><span class="p">p.6</span></li>
+                        <li><span class="t">ユーザエンジニアのための汎地球測位システム NAVSTAR/GPS</span><span class="a">草谷大郎</span><span class="p">p.19</span></li>
+                        <li><span class="t">ツェッペリン・ハイムのツェッペリン博物館</span><span class="a">山康博</span><span class="p">p.29</span></li>
+                        <li><span class="t">ラジコン飛行船の無線制御について</span><span class="a">和田忠太</span><span class="p">p.31</span></li>
+                        <li><span class="t">”空には夢いっぱい・・・”</span><span class="a">長谷川良子</span><span class="p">p.35</span></li>
+                        <li><span class="t">コミュータ輸送用としての飛行船の利点と問題点</span><span class="a">安東茂典</span><span class="p">p.37</span></li>
+                        <li><span class="t">遠隔操縦無人飛行船の消防活動への活用方策</span><span class="a">伊藤好夫</span><span class="p">p.47</span></li>
+                        <li><span class="t">熱気球によるリモートセンシング</span><span class="a">永田隆</span><span class="p">p.53</span></li>
+                        <li><span class="t">気球撮影と写真測量</span><span class="a">宮塚義人</span><span class="p">p.61</span></li>
+                        <li><span class="t">豪華大型飛行船の開発</span><span class="a">佐々木義彦</span><span class="p">p.66</span></li>
+                        <li><span class="t">卵形曲線の飛行船への応用</span><span class="a">小島正男</span><span class="p">p.71</span></li>
+                        <li><span class="t">メディアより(新聞／雑誌／親書ピックアップ)</span><span class="a"></span><span class="p">p.90</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol20-no-1">
+                <summary><span class="issue-vol">Vol.20 No.1</span><span class="issue-date">1993年4月</span><span class="issue-count">10件</span></summary>
+                <div class="issue-body">
+                    <h4>第1章 研究報告ほか</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">"T-100" を前提とした重量等の検討報告</span><span class="a">森田忠、吉田宗明</span><span class="p">p.2</span></li>
+                        <li><span class="t">中央部に回転翼をもつハイブリッド LTA の運動性向上</span><span class="a">木村春夫</span><span class="p">p.17</span></li>
+                        <li><span class="t">中国・日本・東シナ海熱気球横断飛行</span><span class="a">市吉三郎</span><span class="p">p.20</span></li>
+                        <li><span class="t">LTA 界の世界各国動向</span><span class="a">山康博</span><span class="p">p.23</span></li>
+                        <li><span class="t">21世紀の米国航空技術</span><span class="a">山康博</span><span class="p">p.26</span></li>
+                        <li><span class="t">スカイピア社の開発現況</span><span class="a">草谷大郎</span><span class="p">p.28</span></li>
+                        <li><span class="t">"へリシップ"実験を過大記事にされたときの教訓として</span><span class="a">飯沼和正</span><span class="p">p.32</span></li>
+                        <li><span class="t">閉曲線変形法 － 卵形と流線型を中心として</span><span class="a">小島正男</span><span class="p">p.38</span></li>
+                        <li><span class="t">本の紹介 西村純著 "気球工学論文資料集"</span><span class="a">和田忠太</span><span class="p">p.62</span></li>
+                        <li><span class="t">AIAA コンファレンス案内</span><span class="a"></span><span class="p">p.63</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol19-no-1">
+                <summary><span class="issue-vol">Vol.19 No.1</span><span class="issue-date">1992年4月</span><span class="issue-count">27件</span></summary>
+                <div class="issue-body">
+                    <h4>第1章 研究報告</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">飛行船の基礎設計はどのようなステップですすめるのか</span><span class="a"></span><span class="p">p.5</span></li>
+                        <li><span class="t">1) 硬式飛行船の設計</span><span class="a">牧野光雄</span><span class="p">p.6</span></li>
+                        <li><span class="t">2) LTA 性能計算法要論</span><span class="a">安東茂典</span><span class="p">p.14</span></li>
+                        <li><span class="t">3) 富永康史氏提案 "T-100" を前提とした計算例</span><span class="a">安東茂典、牧野光雄、飯沼和正</span><span class="p">p.30</span></li>
+                        <li><span class="t">水素ガスを浮揚と推進に用いる LTA コンセプトの提案</span><span class="a">安東茂典</span><span class="p">p.34</span></li>
+                        <li><span class="t">STOL 型の翼つき LTA 研究の進捗状況</span><span class="a">平岡克己</span><span class="p">p.38</span></li>
+                        <li><span class="t">半硬式構造をもつハイブリッド型 LTA の基礎研究</span><span class="a">竹ヶ原春貴</span><span class="p">p.43</span></li>
+                        <li><span class="t">耐風性に優れたハイブリッド LTA への試み</span><span class="a">木村春夫</span><span class="p">p.51</span></li>
+                        <li><span class="t">九工大に於ける LTA 関連研究</span><span class="a">橘武史</span><span class="p">p.55</span></li>
+                        <li><span class="t">もっと小さくもっと長時間飛べる飛行船への試考</span><span class="a">市吉三郎</span><span class="p">p.59</span></li>
+                        <li><span class="t">LTA 航空機の浮力調節の新方式</span><span class="a">和田忠太</span><span class="p">p.63</span></li>
+                        <li><span class="t">ソーラ飛行船計画について</span><span class="a">恩田昌彦</span><span class="p">p.69</span></li>
+                        <li><span class="t">卒研でやった飛行船の研究</span><span class="a">日大牧野研究室</span><span class="p">p.74</span></li>
+                    </ul>
+                    <h4>第2章 国内のもろもろの報告</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">飛行船の実態に対応した法規定を望む</span><span class="a">富永康史</span><span class="p">p.78</span></li>
+                        <li><span class="t">スカイピア社における研究の現況と将来目標</span><span class="a">平秀夫</span><span class="p">p.80</span></li>
+                        <li><span class="t">エム・オー・エアシップ（株）の年次報告</span><span class="a">森田正信</span><span class="p">p.84</span></li>
+                        <li><span class="t">日本飛行船事業（株）年次報告</span><span class="a">平林正</span><span class="p">p.85</span></li>
+                        <li><span class="t">新聞の切りぬきから（成層圏にソーラ飛行船／成層圏利用の夢／コンミュータの早期定着を（平松大分県知事）／地域航空で調査報告／VTOL 開発で日米が火花／石田財団の TW68）</span><span class="a"></span><span class="p">p.87</span></li>
+                        <li><span class="t">量産品で市販の模型飛行船について</span><span class="a">和田忠太</span><span class="p">p.95</span></li>
+                        <li><span class="t">国内のラジコン飛行船運航／製作企業一覧</span><span class="a"></span><span class="p">p.99</span></li>
+                        <li><span class="t">本の紹介：牧野光雄著”流体抵抗と流線型”</span><span class="a">和田忠太</span><span class="p">p.106</span></li>
+                        <li><span class="t">”第２回ブイヤント航空シンポジウム”が北九州で開かれました</span><span class="a">川田勝三、橘武史、飯沼和正</span><span class="p">p.108</span></li>
+                        <li><span class="t">新聞の切り抜きから 飛行船は離陸せず（ケイピーハーベスト社）</span><span class="a"></span><span class="p">p.110</span></li>
+                    </ul>
+                    <h4>第3章 海外に関する報告</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">LTA 分野の世界動向</span><span class="a">山康博</span><span class="p">p.112</span></li>
+                        <li><span class="t">LTA Technical Workshop の案内</span><span class="a">事務局</span><span class="p">p.117</span></li>
+                        <li><span class="t">The ANR Airship の資料</span><span class="a"></span><span class="p">p.121</span></li>
+                        <li><span class="t">9th AIAA LTA Systems Technology Conference 出席報告</span><span class="a">橘武史</span><span class="p">p.125</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol18-no-1">
+                <summary><span class="issue-vol">Vol.18 No.1</span><span class="issue-date">1991年4月</span><span class="issue-count">25件</span></summary>
+                <div class="issue-body">
+                    <h4>第1章 研究報告11編</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ドーナツ型LTA”てんたい”シリーズの試作経緯</span><span class="a">橘武史、斉藤浩一</span><span class="p">p.6</span></li>
+                        <li><span class="t">コミュータ航空用LTA航空機（STOLタイプ）の研究計画について</span><span class="a">平岡克己</span><span class="p">p.17</span></li>
+                        <li><span class="t">ハイブリッド型LTA航空機の研究開発</span><span class="a">竹ヶ原春貴、井上慶之助</span><span class="p">p.23</span></li>
+                        <li><span class="t">飛行船々体による動的揚力の再評価</span><span class="a">新田恭子、安東茂典</span><span class="p">p.30</span></li>
+                        <li><span class="t">飛行船の加速度運動と見かけの質量について</span><span class="a">牧野光雄、坪川仁</span><span class="p">p.34</span></li>
+                        <li><span class="t">九州工業大学でLTA研究チームを編成</span><span class="a">橘武史、西尾一政、塚本寛</span><span class="p">p.44</span></li>
+                        <li><span class="t">４つのプロペラをもつLTA試作レポート</span><span class="a">佐々木義彦</span><span class="p">p.47</span></li>
+                        <li><span class="t">英文レポート</span><span class="a">橘武史</span><span class="p">p.51</span></li>
+                        <li><span class="t">太平洋横断 熱気球の注目技術</span><span class="a">和田忠太</span><span class="p">p.63</span></li>
+                        <li><span class="t">”ヒマラヤ・エクスプレス号”エベレスト挑戦の顛末</span><span class="a">市吉三郎</span><span class="p">p.66</span></li>
+                        <li><span class="t">空気バラストの双子型気球</span><span class="a">和田忠太</span><span class="p">p.71</span></li>
+                    </ul>
+                    <h4>第2章 国内のもろもろの報告</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">運航会社から （株）エム・オー・エアシップ</span><span class="a"></span><span class="p">p.76</span></li>
+                        <li><span class="t">運航会社から 日本飛行船事業（株）</span><span class="a"></span><span class="p">p.79</span></li>
+                        <li><span class="t">九州からのレポート 九工大のプロジェクト発足／M.O.A.社の飛行船、北九州－関西－東京をむすぶ</span><span class="a">白石和哉</span><span class="p">p.80</span></li>
+                        <li><span class="t">二つの太平洋横断気球計画（ブランソン リンドストランドの熱気球の成功／丹羽文雄氏の失敗（事故死））</span><span class="a">飯沼和正</span><span class="p">p.82</span></li>
+                        <li><span class="t">”スカイウォーカー922型”検討 デモフライト見聞記</span><span class="a">和田忠太</span><span class="p">p.94</span></li>
+                        <li><span class="t">スカイピア社設立 ４～５人乗り飛行船建造を目指す</span><span class="a">事務局</span><span class="p">p.97</span></li>
+                    </ul>
+                    <h4>第3章 海外に関する報告</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">英国エアシップ・インダストリー社の倒産</span><span class="a">山康博</span><span class="p">p.100</span></li>
+                        <li><span class="t">米国のYEZ-2Aの開発</span><span class="a">山康博</span><span class="p">p.103</span></li>
+                        <li><span class="t">米国における飛行船開発の現地調査報告</span><span class="a">恩田昌彦</span><span class="p">p.105</span></li>
+                        <li><span class="t">米国 "US/LTA社" 製作新型有人飛行船 "138S" FAA（米国連邦航空局）の型式証明を取得</span><span class="a">黒石晃有</span><span class="p">p.112</span></li>
+                        <li><span class="t">中国、有人飛行船を製作</span><span class="a">山康博</span><span class="p">p.117</span></li>
+                        <li><span class="t">London の Royal Aeronautical Society 所蔵の飛行船に関する書籍</span><span class="a">大高勝夫</span><span class="p">p.119</span></li>
+                        <li><span class="t">AIAA LTA会議（第９回） 4月9～11日に米サンディエゴで開催</span><span class="a">事務局</span><span class="p">p.123</span></li>
+                    </ul>
+                    <h4>第4章 当会の運営に関する章</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">当会の理念</span><span class="a">飯沼和正</span><span class="p">p.128</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol17-no-1">
+                <summary><span class="issue-vol">Vol.17 No.1</span><span class="issue-date">1990年4月</span><span class="issue-count">19件</span></summary>
+                <div class="issue-body">
+                    <h4>第1章 研究報告１０編</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ヘリシップの実験のまとめ</span><span class="a">飯沼和正、斉藤浩一、安東茂典</span><span class="p">p.6</span></li>
+                        <li><span class="t">LTA "C-3"の提案</span><span class="a">安東茂典、飯沼和正</span><span class="p">p.26</span></li>
+                        <li><span class="t">成層圏滞留LTAプラットホーム</span><span class="a">恩田昌彦</span><span class="p">p.33</span></li>
+                        <li><span class="t">ドーナツ型ハイブリッドLTAの構想</span><span class="a">木村春夫</span><span class="p">p.36</span></li>
+                        <li><span class="t">メタルクラッド型LTAの設計</span><span class="a">大高勝夫</span><span class="p">p.39</span></li>
+                        <li><span class="t">ブイヤント撮影装置試用実験</span><span class="a">川田勝三</span><span class="p">p.41</span></li>
+                        <li><span class="t">模擬静止衛星開発構想</span><span class="a">川田勝三</span><span class="p">p.46</span></li>
+                        <li><span class="t">カール ステファン氏講演記録</span><span class="a">市吉三郎</span><span class="p">p.49</span></li>
+                        <li><span class="t">水面拘留型飛行船構想</span><span class="a">深江公俊</span><span class="p">p.56</span></li>
+                        <li><span class="t">ツェッペリン伯お孫さんと元乗員来日記</span><span class="a">渡辺裕之</span><span class="p">p.64</span></li>
+                    </ul>
+                    <h4>第2章 研究体制について</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">北九州アピール</span><span class="a">1-28 研究会</span><span class="p">p.67</span></li>
+                        <li><span class="t">研究推進のために何が必要で、何が欠けているか？ － 研究体制の確立をめざして －</span><span class="a">飯沼和正</span><span class="p">p.69</span></li>
+                    </ul>
+                    <h4>第3章 運航会社からの報告</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">日本飛行船事業株式会社</span><span class="a"></span><span class="p">p.77</span></li>
+                        <li><span class="t">株式会社エム・オー・エアシップ</span><span class="a"></span><span class="p">p.79</span></li>
+                        <li><span class="t">マーケットリサーチ</span><span class="a"></span><span class="p">p.80</span></li>
+                    </ul>
+                    <h4>第4章 海外に関する報告</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">米国視察団レポート（報告その１：木村春夫／報告その２：恩田昌彦／報告その３：富永康史／パイアセッキ（米）からの手紙／アンケート）</span><span class="a"></span><span class="p">p.85</span></li>
+                        <li><span class="t">西ドイツ滞在記</span><span class="a">橘武史</span><span class="p">p.101</span></li>
+                        <li><span class="t">海外事情（YEZ-2Aの開発状況／SKYSHIP "500HL"および"600S"について／"SKYSHIP600" FAAの型式証明を取得／メキシコの円盤飛行船"MLA-32-B"）</span><span class="a">山康博</span><span class="p">p.103</span></li>
+                        <li><span class="t">海外からのInvitation（懸賞論文（2500ポンド!）の募集。英国から。／参加しませんか？ 米国のLTAワークショップ。）</span><span class="a"></span><span class="p">p.117</span></li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+        <div class="decade" id="d1980">
+            <h3>1980年代<span class="decade-range">Vol.6〜16</span></h3>
+            <details class="issue" id="vol16-no-1">
+                <summary><span class="issue-vol">Vol.16 No.1</span><span class="issue-date">1989年5月</span><span class="issue-count">19件</span></summary>
+                <div class="issue-body">
+                    <h4>第1章 報告</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ヘリシップの実験報告</span><span class="a">斉藤浩一、安東茂典、飯沼和正</span><span class="p">p.4</span></li>
+                        <li><span class="t">天体観測用ＬＴＡ－試作と実験（その３）</span><span class="a">橘武史</span><span class="p">p.18</span></li>
+                        <li><span class="t">天体観測用ＬＴＡ－その全体構想</span><span class="a">中井直正</span><span class="p">p.21</span></li>
+                        <li><span class="t">小判型ツインダストのＬＴＡの提案</span><span class="a">斉藤浩一</span><span class="p">p.28</span></li>
+                        <li><span class="t">ブイヤント航空シンポジウム in 九州</span><span class="a">川田勝二</span><span class="p">p.31</span></li>
+                        <li><span class="t">半硬式飛行船とは</span><span class="a">大高勝夫</span><span class="p">p.35</span></li>
+                        <li><span class="t">ＫＯＮＩＣＡ号飛行船 年間 1,258時間、約 9億円で、</span><span class="a">飯沼和正</span><span class="p">p.40</span></li>
+                        <li><span class="t">人力飛行船の開発</span><span class="a">和田忠太</span><span class="p">p.43</span></li>
+                        <li><span class="t">係留気球を用いた空撮システム</span><span class="a">南宏和</span><span class="p">p.52</span></li>
+                        <li><span class="t">７万Ｍ3の大型軟式・飛行船（YEZ-2A） 米海軍の開発計画始まる</span><span class="a">山康博</span><span class="p">p.57</span></li>
+                        <li><span class="t">ヘリポートハイウェイ構想 "HH600"</span><span class="a">深江公俊</span><span class="p">p.62</span></li>
+                        <li><span class="t">コミューター航空にのって（西瀬戸エアリンク）</span><span class="a">幸尾治朗 他</span><span class="p">p.68</span></li>
+                        <li><span class="t">ULITA 飛行船の開発</span><span class="a">田中公人</span><span class="p">p.72</span></li>
+                        <li><span class="t">"飛行船の設計" 抄訳</span><span class="a">成田秀明 他</span><span class="p">p.75</span></li>
+                    </ul>
+                    <h4>第2章 記録（新聞・雑誌）</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">北九州シンポジウム</span><span class="a"></span><span class="p">p.79</span></li>
+                        <li><span class="t">ヘリシップ公開実験</span><span class="a"></span><span class="p">p.83</span></li>
+                        <li><span class="t">”エム・オー・エアシップ”</span><span class="a"></span><span class="p">p.85</span></li>
+                        <li><span class="t">コミューター航空の動き</span><span class="a"></span><span class="p">p.87</span></li>
+                        <li><span class="t">話題の人（西堀栄三郎氏／橘武史氏／田中進氏／本郷公基氏／神田道夫氏／丹羽文雄氏／山崎高明氏）</span><span class="a"></span><span class="p">p.91</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol15-no-1">
+                <summary><span class="issue-vol">Vol.15 No.1</span><span class="issue-date">1988年5月</span><span class="issue-count">17件</span></summary>
+                <div class="issue-body">
+                    <h4>第1章 研究報告</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ヘリシップ</span><span class="a">飯沼和正、安東茂典</span><span class="p">p.1</span></li>
+                        <li><span class="t">耐空性基準の国際比較</span><span class="a">山康博</span><span class="p">p.12</span></li>
+                        <li><span class="t">航空用 LTA 技術の動向</span><span class="a">和田忠太</span><span class="p">p.16</span></li>
+                        <li><span class="t">天体観測用 H-LTA の研究</span><span class="a">橘武史 他</span><span class="p">p.23</span></li>
+                        <li><span class="t">気球の動向</span><span class="a">市吉三郎</span><span class="p">p.26</span></li>
+                        <li><span class="t">（メモ）ブレーンストーミングのすすめ</span><span class="a">和田忠 他</span><span class="p">p.30</span></li>
+                    </ul>
+                    <h4>第2章 日本国内の動向</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">日本国内の動向</span><span class="a">事務局</span><span class="p">p.31</span></li>
+                    </ul>
+                    <h4>第3章 海外動向</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">USA-100</span><span class="a">黒石晃有</span><span class="p">p.35</span></li>
+                        <li><span class="t">Good Year 社</span><span class="a">斉藤尚武</span><span class="p">p.37</span></li>
+                        <li><span class="t">Wren Skyship</span><span class="a">山康博</span><span class="p">p.39</span></li>
+                        <li><span class="t">Metal Clad</span><span class="a">山康博</span><span class="p">p.42</span></li>
+                        <li><span class="t">Airship Industries</span><span class="a">平本修</span><span class="p">p.46</span></li>
+                        <li><span class="t">ハイブリッド型飛行船</span><span class="a">深江公俊</span><span class="p">p.48</span></li>
+                    </ul>
+                    <h4>第4章 写真およびコピー</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">研究報告</span><span class="a"></span><span class="p">p.51</span></li>
+                        <li><span class="t">国内動向</span><span class="a"></span><span class="p">p.53</span></li>
+                        <li><span class="t">海外動向</span><span class="a"></span><span class="p">p.63</span></li>
+                    </ul>
+                    <h4>第5章 参考資料</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">LB 型 LTA（成層圏滞留飛行船）のシステム設計</span><span class="a">木村潤一 他</span><span class="p">p.71</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol14-no-1">
+                <summary><span class="issue-vol">Vol.14 No.1</span><span class="issue-date">1987年5月</span><span class="issue-count">11件</span></summary>
+                <div class="issue-body">
+                    <h4>第1章</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">木村秀政会長の逝去</span><span class="a"></span><span class="p">p.2</span></li>
+                        <li><span class="t">新聞・雑誌にみる日本国内での動き</span><span class="a"></span><span class="p">p.4</span></li>
+                        <li><span class="t">コミュータ航空の現状と将来</span><span class="a">伊藤良平</span><span class="p">p.10</span></li>
+                        <li><span class="t">営業飛行月間65時間を目ざして、経営も黒字で</span><span class="a">田中進</span><span class="p">p.17</span></li>
+                        <li><span class="t">バンクーバー LTA 国際会議報告</span><span class="a">飯沼和正、深江公俊、渡辺裕之</span><span class="p">p.26</span></li>
+                    </ul>
+                    <h4>第2章 海外での動き</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">へリスタット型 LTA, 米開発実験で破壊、死者１名</span><span class="a">飯沼和正</span><span class="p">p.44</span></li>
+                        <li><span class="t">LTA 技術の現状（第１回）</span><span class="a">D.B.Bailey／大内一之 訳</span><span class="p">p.50</span></li>
+                        <li><span class="t">スウェーデン技術開発庁による LTA 航空機の可能性 調査報告の概要</span><span class="a">田中公人</span><span class="p">p.57</span></li>
+                        <li><span class="t">米海軍の大型飛行船計画</span><span class="a">山康博</span><span class="p">p.66</span></li>
+                    </ul>
+                    <h4>第3章 参考資料</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">コミュータ航空成立の用件</span><span class="a">運輸省航空局</span><span class="p">p.70</span></li>
+                        <li><span class="t">飛行船の可能性について（その１）</span><span class="a">木村潤一 他</span><span class="p">p.74</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol13-no-1">
+                <summary><span class="issue-vol">Vol.13 No.1</span><span class="issue-date">1986年5月</span><span class="issue-count">14件</span></summary>
+                <div class="issue-body">
+                    <h4>第1章 日本国内での動き</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">関西では国際新空港への連絡用として大島（大阪）市長が要望を</span><span class="a"></span><span class="p">p.2</span></li>
+                        <li><span class="t">インタビュー（田中進、富永康史氏に聞く）</span><span class="a"></span><span class="p">p.5</span></li>
+                        <li><span class="t">Ｈ．Ｃ．カーチス教授の講演 米国におけるハイブリッド型ＬＴＡの開発について</span><span class="a"></span><span class="p">p.11</span></li>
+                        <li><span class="t">フライング・フラッドヘッドの姿勢制御</span><span class="a">杉浦一郎、丹羽昌平、成瀬禎一、伊藤満男</span><span class="p">p.15</span></li>
+                        <li><span class="t">新型軟式ＬＴＡ機について</span><span class="a">恩田昌彦</span><span class="p">p.19</span></li>
+                    </ul>
+                    <h4>第2章 海外での動き</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">英国では：Skyship 600 はいま</span><span class="a">山康博</span><span class="p">p.27</span></li>
+                        <li><span class="t">英国では：A.I.社の財政状況と新しい出資者 アラン・ボンド氏</span><span class="a">深江公俊</span><span class="p">p.32</span></li>
+                        <li><span class="t">米国では：Cyclo-Crane 型ＬＴＡの原理・構造など</span><span class="a">藤原洋</span><span class="p">p.36</span></li>
+                        <li><span class="t">米国では：Cyclo-Crane型ＬＴＡ（つり下げ能力16t）の運航費用資産について</span><span class="a">A.G.Crimmins</span><span class="p">p.40</span></li>
+                        <li><span class="t">米国では：パイヤセッキ社のへリスタット型飛行船開発の最近の状況</span><span class="a">山康博</span><span class="p">p.46</span></li>
+                        <li><span class="t">カナダでは：Magnus LTA について</span><span class="a">深江公俊、飯沼和正</span><span class="p">p.48</span></li>
+                    </ul>
+                    <h4>第3章 参考資料</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">第11回 London Symposium における山康博の報告「Airship in JAPAN」</span><span class="a"></span><span class="p">p.53</span></li>
+                        <li><span class="t">ハイブリッド型Heavy Lift Airship のホバリング時における安定性の解析</span><span class="a"></span><span class="p">p.57</span></li>
+                        <li><span class="t">広告 カナダ・ツアー案内</span><span class="a"></span><span class="p">p.65</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol12-no-1">
+                <summary><span class="issue-vol">Vol.12 No.1</span><span class="issue-date">1985年6月</span><span class="issue-count">9件</span></summary>
+                <div class="issue-body">
+                    <h4>第1章 新型 LTA の開発動向</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">新型 LTA の開発動向</span><span class="a">久野英雄</span><span class="p">p.1</span></li>
+                    </ul>
+                    <h4>第2章 Skyshipなど、在来型飛行船の動向</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">軟式飛行船の運用上の問題点</span><span class="a">山康博</span><span class="p">p.13</span></li>
+                        <li><span class="t">Skyship 500の購入費用と運航費用</span><span class="a">N.グリーンウッド</span><span class="p">p.17</span></li>
+                        <li><span class="t">Skyship 600の開発</span><span class="a">山康博</span><span class="p">p.26</span></li>
+                        <li><span class="t">グッドイヤー社 GZ-22 の開発</span><span class="a">山康博</span><span class="p">p.29</span></li>
+                    </ul>
+                    <h4>第3章 日本国内におけるコミュータ航空活発化への動き</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">新聞切り抜きから</span><span class="a"></span><span class="p">p.33</span></li>
+                        <li><span class="t">特集コミュータ航空（「航空と文化」から転載）</span><span class="a"></span><span class="p">p.38</span></li>
+                    </ul>
+                    <h4>第4章 BHS 計画・実験資料</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">BHS 計画・実験資料</span><span class="a"></span><span class="p">p.56</span></li>
+                        <li><span class="t">”お知らせ”</span><span class="a"></span><span class="p">p.70</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol11-no-1">
+                <summary><span class="issue-vol">Vol.11 No.1</span><span class="issue-date">1984年6月</span><span class="issue-count">8件</span></summary>
+                <div class="issue-body">
+                    <h4>論文・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">BHS（ブイヤント・ヘリコプターズ・システム）計画 実験報告書（第１回実験報告書／第２回実験報告書）</span><span class="a">事務局</span><span class="p">p.1</span></li>
+                        <li><span class="t">ラジコン飛行船 - JBFA-2 -</span><span class="a">冨永康史</span><span class="p">p.12</span></li>
+                        <li><span class="t">第5回 AIAA（米国航空宇宙学会）"LTA SYSTEM CONFERENCE" への発表、レポート</span><span class="a">飯沼和正、大井千明</span><span class="p">p.27</span></li>
+                        <li><span class="t">第5回 AIAA（米国航空宇宙学会）"LTA SYSTEM CONFERENCE" に出席して</span><span class="a">山康博</span><span class="p"></span></li>
+                        <li><span class="t">スカイシップ 500/600 の開発の現状と将来の見通しについて</span><span class="a">山康博</span><span class="p">p.37</span></li>
+                        <li><span class="t">SKY SHIP-500</span><span class="a">山康博</span><span class="p">p.44</span></li>
+                        <li><span class="t">GOOD YEAR社の新型飛行船 GZ-22</span><span class="a">山康博</span><span class="p">p.61</span></li>
+                        <li><span class="t">一人乗り熱気球「ドリフタ」について</span><span class="a">和田忠 他</span><span class="p">p.62</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol10-no-1">
+                <summary><span class="issue-vol">Vol.10 No.1</span><span class="issue-date">1983年3月</span><span class="issue-count">10件</span></summary>
+                <div class="issue-body">
+                    <h4>論文・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">２つの新しい飛行船について（サイクロクレーンとＬＴＡ－２０）</span><span class="a">東昭</span><span class="p">p.1</span></li>
+                        <li><span class="t">ブイヤント航空懇談会での実験計画</span><span class="a">事務局</span><span class="p">p.11</span></li>
+                        <li><span class="t">ＢＫ１１７ ヘリコプタの開発について</span><span class="a">大林秀彦</span><span class="p">p.16</span></li>
+                        <li><span class="t">高速鉄道の将来、技術と旅客需要について</span><span class="a">芳賀恒雄</span><span class="p">p.23</span></li>
+                        <li><span class="t">ハングプレーンによる航空写真測量</span><span class="a">大竹公一</span><span class="p">p.34</span></li>
+                        <li><span class="t">写真測量に必要な条件</span><span class="a">村井俊治</span><span class="p">p.40</span></li>
+                        <li><span class="t">世界の LTA 航空機の動き</span><span class="a">久野英雄 訳</span><span class="p">p.42</span></li>
+                        <li><span class="t">海外の話題（パラシュートとバルン、その他）</span><span class="a"></span><span class="p">p.47</span></li>
+                        <li><span class="t">離島交通の現状と LTA 導入の可能性（壱岐、対馬、五島列島、種子島、屋久島）</span><span class="a">関元健二</span><span class="p">p.54</span></li>
+                        <li><span class="t">人事移動</span><span class="a"></span><span class="p">p.58</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol9-no-1">
+                <summary><span class="issue-vol">Vol.9 No.1</span><span class="issue-date">1982年3月</span><span class="issue-count">8件</span></summary>
+                <div class="issue-body">
+                    <h4>第1章 研究成果</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ＢＨＳ計画中間報告（年４回の実験で「振動による破壊」を含めてここまで前進しました。）</span><span class="a">事務局</span><span class="p">p.1</span></li>
+                        <li><span class="t">へリスタット型ＬＴＡ航空機の操縦</span><span class="a">中国健二郎 訳</span><span class="p">p.33</span></li>
+                        <li><span class="t">新聞の切りぬきから</span><span class="a"></span><span class="p">p.56</span></li>
+                        <li><span class="t">新しい飛行船の性能予測（NASA Technical Memorandum 81151 の要約）</span><span class="a">牧野光雄</span><span class="p">p.59</span></li>
+                    </ul>
+                    <h4>第2章 ブイヤント航空懇談会の活動と運営に関する章</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">1981年度の事業報告</span><span class="a"></span><span class="p">p.71</span></li>
+                        <li><span class="t">1981年度の決算報告</span><span class="a"></span><span class="p">p.74</span></li>
+                        <li><span class="t">1982年度の事業報告</span><span class="a"></span><span class="p">p.78</span></li>
+                        <li><span class="t">1982年度の予算</span><span class="a"></span><span class="p">p.79</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol8-no-2">
+                <summary><span class="issue-vol">Vol.8 No.2</span><span class="issue-date">1981年10月</span><span class="issue-count">6件</span></summary>
+                <div class="issue-body">
+                    <h4>第1章 研究成果</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">冨永・沖チームによる無人飛行船の製作と飛行実験</span><span class="a"></span><span class="p">p.1</span></li>
+                        <li><span class="t">ＢＨＳ計画の進歩状況 － 中間報告</span><span class="a">飯沼和正</span><span class="p">p.7</span></li>
+                        <li><span class="t">浮揚性ガスとヘリウムに水素を混合した場合の安全性の検討</span><span class="a">斉田順二</span><span class="p">p.11</span></li>
+                        <li><span class="t">海外動向</span><span class="a"></span><span class="p">p.14</span></li>
+                        <li><span class="t">「NASAによる重量物輸送飛行船の民間市場調査研究」の概要紹介</span><span class="a">坂井義典</span><span class="p">p.20</span></li>
+                    </ul>
+                    <h4>第2章 ブイヤント航空懇談会の活動と運営に関する章</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤント航空懇談会の活動と運営</span><span class="a"></span><span class="p">p.47</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol7-no-1">
+                <summary><span class="issue-vol">Vol.7 No.1</span><span class="issue-date">1981年3月</span><span class="issue-count">14件</span></summary>
+                <div class="issue-body">
+                    <h4>第1章 有人気球による太平洋横断計画</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">計画の要約</span><span class="a"></span><span class="p">p.1</span></li>
+                        <li><span class="t">（総論）高空の自然エネルギーを利用するＬＴＡ</span><span class="a">和田忠太</span><span class="p">p.6</span></li>
+                        <li><span class="t">媒体としてのジェット気流</span><span class="a">寺田和彦</span><span class="p">p.10</span></li>
+                        <li><span class="t">観測気球の実績を基礎とした最小限システムの追求</span><span class="a">石井千尋</span><span class="p">p.17</span></li>
+                        <li><span class="t">気球を取り巻く諸条件と材料</span><span class="a">永松一夫</span><span class="p">p.25</span></li>
+                        <li><span class="t">ゴンドラの構造と装備</span><span class="a">牧野光雄</span><span class="p">p.37</span></li>
+                        <li><span class="t">フライトオペレーションにおける問題点</span><span class="a">市吉三郎</span><span class="p">p.50</span></li>
+                        <li><span class="t">飛行コースに関する考察</span><span class="a">和田忠太</span><span class="p">p.60</span></li>
+                        <li><span class="t">ATS（航空交通業務）の現状とその利用</span><span class="a">和田忠太</span><span class="p">p.66</span></li>
+                        <li><span class="t">考えられるトラブルと安全対策</span><span class="a">和田忠太</span><span class="p">p.73</span></li>
+                        <li><span class="t">実施計画のとりまとめ</span><span class="a">和田忠太</span><span class="p">p.78</span></li>
+                        <li><span class="t">研究メンバー</span><span class="a"></span><span class="p">p.88</span></li>
+                    </ul>
+                    <h4>第2章 ブイヤント・ヘリコプタ・システム（BHS）計画</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">研究題目／研究の目的／飛行物体の概要</span><span class="a"></span><span class="p">p.89</span></li>
+                        <li><span class="t">飛行実験／タイムスケジュール／研究要員</span><span class="a"></span><span class="p">p.95</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol6">
+                <summary><span class="issue-vol">Vol.6</span><span class="issue-date">1980年9月</span><span class="issue-count">10件</span></summary>
+                <div class="issue-body">
+                    <h4>第1章 研究成果</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">気球荷役の試み</span><span class="a">小沼順一</span><span class="p">p.1</span></li>
+                        <li><span class="t">係留気球システムの研究開発</span><span class="a">天野薫</span><span class="p">p.8</span></li>
+                        <li><span class="t">初飛行に成功した熱飛行船</span><span class="a">宮崎大学熱気球部</span><span class="p">p.17</span></li>
+                        <li><span class="t">赤外線熱気球</span><span class="a">市吉三郎</span><span class="p">p.30</span></li>
+                        <li><span class="t">アメリカにおける気球開発の動向</span><span class="a">和田忠太</span><span class="p">p.38</span></li>
+                        <li><span class="t">太陽エネルギーを利用した大型飛行船の構想</span><span class="a">石郷岡猛</span><span class="p">p.49</span></li>
+                        <li><span class="t">メタルクラッド飛行船の建造について</span><span class="a">平野陽一</span><span class="p">p.56</span></li>
+                        <li><span class="t">海外資料：米航空宇宙局（NASA）の第２次LTA調査研究報告書の概要（つづき）</span><span class="a">高沢金吾</span><span class="p">p.63</span></li>
+                        <li><span class="t">ジャンピングバルーンの試み</span><span class="a">中田喬士</span><span class="p">p.69</span></li>
+                    </ul>
+                    <h4>第2章 ブイヤント航空懇談会の活動と運営に関する章</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤント航空懇談会の活動と運営</span><span class="a"></span><span class="p">p.73</span></li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+        <div class="decade" id="d1970">
+            <h3>1970年代<span class="decade-range">Vol.1〜5</span></h3>
+            <details class="issue" id="vol5-no-2">
+                <summary><span class="issue-vol">Vol.5 No.2</span><span class="issue-date">1979年7月</span><span class="issue-count">8件</span></summary>
+                <div class="issue-body">
+                    <h4>第1章 LTA 航空機海外調査報告書（東昭教授をコーディネーターとする開発調査団）</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">要旨と目的</span><span class="a"></span><span class="p">p.1</span></li>
+                        <li><span class="t">イギリスの状況</span><span class="a"></span><span class="p">p.6</span></li>
+                        <li><span class="t">パリ国際会議の状況</span><span class="a"></span><span class="p">p.15</span></li>
+                        <li><span class="t">フランスの状況</span><span class="a"></span><span class="p">p.33</span></li>
+                        <li><span class="t">アメリカの状況</span><span class="a"></span><span class="p">p.41</span></li>
+                        <li><span class="t">まとめ</span><span class="a"></span><span class="p">p.55</span></li>
+                        <li><span class="t">海外だより</span><span class="a"></span><span class="p">p.60</span></li>
+                    </ul>
+                    <h4>第2章 ブイヤント航空懇談会の活動と運営に関する章</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤント航空懇談会の活動と運営</span><span class="a"></span><span class="p">p.62</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol5">
+                <summary><span class="issue-vol">Vol.5</span><span class="issue-date">1979年5月</span><span class="issue-count">9件</span></summary>
+                <div class="issue-body">
+                    <h4>論文・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">一つの問題提議 －旅客輸送手段としてみた LTA 航空機－</span><span class="a">飯沼和正</span><span class="p">p.3</span></li>
+                        <li><span class="t">近距離航空輸送の現状と課題</span><span class="a">山之内憲夫</span><span class="p">p.6</span></li>
+                        <li><span class="t">日本における離島への交通手段としての航空機の現状</span><span class="a">恩田昌彦</span><span class="p">p.18</span></li>
+                        <li><span class="t">わが国における STOL 機（短距離離着陸機）の開発の現状</span><span class="a">編集部</span><span class="p">p.22</span></li>
+                        <li><span class="t">旅客輸送用へリスタット型 LTA 航空機の概念設計</span><span class="a">坂井義典</span><span class="p">p.23</span></li>
+                        <li><span class="t">へリスタット型 LTA の運航費試算</span><span class="a">山之内憲夫</span><span class="p">p.36</span></li>
+                        <li><span class="t">既存の交通路線に導入した場合のハイブリッド型 LTA の競争力について</span><span class="a">飯沼和正</span><span class="p">p.41</span></li>
+                        <li><span class="t">ハイブリッド型 LTA（旅客用）に関するその他もろもろの問題について</span><span class="a">東昭</span><span class="p">p.51</span></li>
+                        <li><span class="t">海外資料：米航空宇宙局（NASA）の第２次LTA調査研究報告書の概要（重量物輸送関係）</span><span class="a">高沢金吾</span><span class="p">p.55</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol4-no-1">
+                <summary><span class="issue-vol">Vol.4 No.1</span><span class="issue-date">1978年7月</span><span class="issue-count">11件</span></summary>
+                <div class="issue-body">
+                    <h4>第1章 重量物の輸送手段としてのLTA航空機</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">日本の電力業界を主たる対象とした重量物の航空輸送の必要性と、その推定需要</span><span class="a">小松源久、飯沼和正</span><span class="p">p.3</span></li>
+                        <li><span class="t">大型ヘリコプタの現状と問題点</span><span class="a">東昭</span><span class="p">p.18</span></li>
+                        <li><span class="t">AERO CRANE 型ハイブリッドLTA（スカイクレーン）の技術的検討</span><span class="a">岡好淋</span><span class="p">p.25</span></li>
+                        <li><span class="t">AERO CRANE 型ハイブリッドLTA（スカイクレーン）の運航費の試算</span><span class="a">山之内憲夫、国広理朗</span><span class="p">p.33</span></li>
+                        <li><span class="t">HELISTAT型ハイブリッドLTA（ロータ・シップ）の技術的検討</span><span class="a">坂井義典</span><span class="p">p.39</span></li>
+                        <li><span class="t">HELISTAT型ハイブリッドLTA（ロータ・シップ）の運航費の試算</span><span class="a">国広理朗</span><span class="p">p.58</span></li>
+                        <li><span class="t">港湾荷役用の大型気球システムの検討</span><span class="a">天野薫、坂井義典、菅野雅彦、飯沼和正</span><span class="p">p.60</span></li>
+                    </ul>
+                    <h4>第2章 海外資料</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">アメリカにおけるＬＴＡ航空機の開発の現況</span><span class="a">Norman J.Mayor（米航空宇宙局 LTA consultant）</span><span class="p">p.71</span></li>
+                        <li><span class="t">短距離間重量物運搬用の無人気球および軽量物運搬用の有人飛行船</span><span class="a">R.A.Pohl（Raven Industries Inc.）</span><span class="p">p.90</span></li>
+                        <li><span class="t">係留気球の構造設計および材料開発における最新技術</span><span class="a">Robert G.Witherow（Sheldahl Inc.）</span><span class="p">p.111</span></li>
+                    </ul>
+                    <h4>ブイヤント航空懇談会の活動と運営に関する章</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ブイヤント航空懇談会の活動と運営</span><span class="a"></span><span class="p">p.127</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol3-no-1">
+                <summary><span class="issue-vol">Vol.3 No.1</span><span class="issue-date">1976年8月</span><span class="issue-count">12件</span></summary>
+                <div class="issue-body">
+                    <h4>巻頭言</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">航空機産業の将来と飛行船の開発</span><span class="a">東昭</span><span class="p">p.2</span></li>
+                    </ul>
+                    <h4>特集 Hybrid型飛行船の問題点</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ハイブリッド航空機の基本特性</span><span class="a">J.B.Nichols</span><span class="p">p.7</span></li>
+                        <li><span class="t">ハイブリッド・ツェッペリンの諸特性</span><span class="a">P.A.Mackrod</span><span class="p">p.21</span></li>
+                        <li><span class="t">ダイナエアシップ</span><span class="a">W.M.Miller</span><span class="p">p.27</span></li>
+                        <li><span class="t">超重量垂直揚力システム「ヘリスタット」</span><span class="a">F.N.Piasecki</span><span class="p">p.38</span></li>
+                        <li><span class="t">可変密度航空機の概念</span><span class="a">A.C.Davenport</span><span class="p">p.48</span></li>
+                    </ul>
+                    <h4>抄録・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">LTA 航空機システムに関する調査研究（「機械振興」２月号より転載）</span><span class="a">（財）機械振興協会／（委託先）（株）科学技術開発センター</span><span class="p">p.53</span></li>
+                        <li><span class="t">日本の空を飛んだ飛行船あれこれ（4）</span><span class="a">郡捷</span><span class="p">p.81</span></li>
+                    </ul>
+                    <h4>定例会講演要旨</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">＜３月定例会＞シリコン・カーバイド繊維の航空機器への応用可能性</span><span class="a">大森守</span><span class="p">p.84</span></li>
+                        <li><span class="t">＜３月定例会＞新しいナイロン繊維（ケブラー）の LTA航空機材料への適用性</span><span class="a">松永一夫</span><span class="p">p.87</span></li>
+                        <li><span class="t">＜５月定例会＞航続性能から見た Hybrid LTA の経済性について 米 Megalifter の例</span><span class="a">木村秀政</span><span class="p">p.89</span></li>
+                        <li><span class="t">＜５月定例会＞構造及び特性から見た Hybrid LTA</span><span class="a">牧野光雄</span><span class="p">p.92</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol2-no-2">
+                <summary><span class="issue-vol">Vol.2 No.2</span><span class="issue-date">1975年8月</span><span class="issue-count">12件</span></summary>
+                <div class="issue-body">
+                    <h4>論文・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭言</span><span class="a">渡辺立樹</span><span class="p">p.1</span></li>
+                        <li><span class="t">飛行船システムの研究と開発</span><span class="a">東昭</span><span class="p">p.2</span></li>
+                        <li><span class="t">WDL-1型飛行船の1/50模型による風洞実験</span><span class="a">牧野光雄</span><span class="p">p.5</span></li>
+                        <li><span class="t">日本の空を飛行船あれこれ（3）</span><span class="a">郡捷</span><span class="p">p.9</span></li>
+                        <li><span class="t">文献情報</span><span class="a"></span><span class="p">p.12</span></li>
+                        <li><span class="t">海外文献：飛行船の構造と材料Ⅰ</span><span class="a">ノーマンＪ．メイヤー</span><span class="p">p.14</span></li>
+                        <li><span class="t">海外文献：NEGATIVE BALLASTの考え方</span><span class="a">キャクストン Ｃ．フォスター</span><span class="p">p.16</span></li>
+                        <li><span class="t">海外文献：硬式飛行船 － 夢と現実</span><span class="a">ダグラスＨ．ロビンソン</span><span class="p">p.18</span></li>
+                        <li><span class="t">海外文献：LTA Workshop のハイライト（その１）（その２）</span><span class="a">ヘップバーンウォーカー二世</span><span class="p">p.23</span></li>
+                        <li><span class="t">LTA航空機システム調査委員会発足</span><span class="a"></span><span class="p">p.28</span></li>
+                        <li><span class="t">会誌</span><span class="a"></span><span class="p">p.30</span></li>
+                        <li><span class="t">編集後記</span><span class="a"></span><span class="p">p.31</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol2-no-1">
+                <summary><span class="issue-vol">Vol.2 No.1</span><span class="issue-date">1975年5月</span><span class="issue-count">12件</span></summary>
+                <div class="issue-body">
+                    <h4>論文・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭言</span><span class="a">近藤俊清</span><span class="p">p.1</span></li>
+                        <li><span class="t">これからの飛行船の材料問題</span><span class="a">永松一夫</span><span class="p">p.2</span></li>
+                        <li><span class="t">会員各位への御協力お願い</span><span class="a"></span><span class="p">p.7</span></li>
+                        <li><span class="t">海外情報</span><span class="a"></span><span class="p">p.7</span></li>
+                        <li><span class="t">飛行船の経済性の比較</span><span class="a">奥村一夫</span><span class="p">p.8</span></li>
+                        <li><span class="t">次号内容予告</span><span class="a"></span><span class="p">p.16</span></li>
+                        <li><span class="t">Saucer Skyship と Megalifter</span><span class="a"></span><span class="p">p.17</span></li>
+                        <li><span class="t">ゴードン・フェス氏のStatement</span><span class="a"></span><span class="p">p.19</span></li>
+                        <li><span class="t">モントレーにおける学会情報</span><span class="a"></span><span class="p">p.23</span></li>
+                        <li><span class="t">ブイヤント航空懇談会会誌</span><span class="a"></span><span class="p">p.24</span></li>
+                        <li><span class="t">新入会員名簿及び団体会員名簿</span><span class="a"></span><span class="p">p.25</span></li>
+                        <li><span class="t">編集後記・奥付</span><span class="a"></span><span class="p">p.25</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol1-no-3">
+                <summary><span class="issue-vol">Vol.1 No.3</span><span class="issue-date">1974年12月</span><span class="issue-count">13件</span></summary>
+                <div class="issue-body">
+                    <h4>論文・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭言</span><span class="a">近藤石象</span><span class="p">p.1</span></li>
+                        <li><span class="t">林業とブイヤント航空</span><span class="a">小沼順</span><span class="p">p.2</span></li>
+                        <li><span class="t">建設用リフトとしての飛行船</span><span class="a">近藤基樹</span><span class="p">p.5</span></li>
+                        <li><span class="t">貨物輸送飛行船の研究（翻訳）</span><span class="a">和田忠太</span><span class="p">p.7</span></li>
+                        <li><span class="t">国内ニュース：第１回熱気球フェスティバルが催された</span><span class="a"></span><span class="p">p.18</span></li>
+                        <li><span class="t">わが国での飛行船開発条件</span><span class="a">近藤石象</span><span class="p">p.19</span></li>
+                        <li><span class="t">海外ニュース：イギリスの硬式飛行船</span><span class="a"></span><span class="p">p.21</span></li>
+                        <li><span class="t">日本の空を飛んだ飛行船あれこれ（2）</span><span class="a">郡捷</span><span class="p">p.22</span></li>
+                        <li><span class="t">海外ニュース：南阿にヘリュームプラント</span><span class="a"></span><span class="p">p.24</span></li>
+                        <li><span class="t">海外ニュース：イギリスの飛行船研究開発／アメリカのメガリフター</span><span class="a"></span><span class="p">p.25</span></li>
+                        <li><span class="t">ブイヤント航空懇談会会誌（第１回硬式飛行船研究調査会議事録／軟式硬式飛行船研究調査合同分科会議事録／編集委員会議事録）</span><span class="a"></span><span class="p">p.26</span></li>
+                        <li><span class="t">ブイヤント航空懇談会会員名簿追加と訂正</span><span class="a"></span><span class="p">p.29</span></li>
+                        <li><span class="t">編集後記</span><span class="a"></span><span class="p">p.29</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol1-no-2">
+                <summary><span class="issue-vol">Vol.1 No.2</span><span class="issue-date">1974年9月</span><span class="issue-count">14件</span></summary>
+                <div class="issue-body">
+                    <h4>論文・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭言</span><span class="a">西堀栄三郎</span><span class="p">p.1</span></li>
+                        <li><span class="t">何故飛行船は開発されねばならないか</span><span class="a"></span><span class="p">p.2</span></li>
+                        <li><span class="t">国内ニュース</span><span class="a"></span><span class="p">p.10</span></li>
+                        <li><span class="t">内外図書紹介</span><span class="a"></span><span class="p">p.10, 16, 20</span></li>
+                        <li><span class="t">飛行船にはたらく力</span><span class="a">牧野光雄</span><span class="p">p.11</span></li>
+                        <li><span class="t">天然ガス資源の開発とＬＴＡ航空</span><span class="a">佐野久綱</span><span class="p">p.14</span></li>
+                        <li><span class="t">日本の空を飛んだ飛行船あれこれ</span><span class="a">郡捷</span><span class="p">p.17</span></li>
+                        <li><span class="t">ブイヤント航空アンケート調査</span><span class="a"></span><span class="p">p.19</span></li>
+                        <li><span class="t">軟式飛行船研究調査分科会議事録</span><span class="a"></span><span class="p">p.21</span></li>
+                        <li><span class="t">ブイヤント航空懇談会会員名簿</span><span class="a"></span><span class="p">p.24</span></li>
+                        <li><span class="t">新着文献案内</span><span class="a"></span><span class="p">p.26</span></li>
+                        <li><span class="t">海外にある類似機関とその機関誌</span><span class="a"></span><span class="p">p.26</span></li>
+                        <li><span class="t">海外ニュース 1, 2, 3</span><span class="a"></span><span class="p">p.27</span></li>
+                        <li><span class="t">編集後記</span><span class="a"></span><span class="p">p.27</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="vol1">
+                <summary><span class="issue-vol">Vol.1（創刊号）</span><span class="issue-date">1974年6月</span><span class="issue-count">14件</span></summary>
+                <div class="issue-body">
+                    <h4>論文・記事</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">巻頭言</span><span class="a">木村秀政</span><span class="p">p.1</span></li>
+                        <li><span class="t">ブイヤント航空懇談会結成発足の意義</span><span class="a">西堀栄三郎</span><span class="p">p.2</span></li>
+                        <li><span class="t">飛行船再開発に関する海外情報</span><span class="a"></span><span class="p">p.3, 23</span></li>
+                        <li><span class="t">飛行船と飛行機</span><span class="a">木村秀政</span><span class="p">p.4</span></li>
+                        <li><span class="t">人類文化とブイヤントフライト</span><span class="a">奥村和夫</span><span class="p">p.6</span></li>
+                        <li><span class="t">環境調査用飛行船の素案</span><span class="a">寺田一彦</span><span class="p">p.8</span></li>
+                        <li><span class="t">ヘリウムと飛行船</span><span class="a">門奈五兵</span><span class="p">p.10</span></li>
+                        <li><span class="t">日本最初の民間飛行船企業</span><span class="a">田中新造</span><span class="p">p.13</span></li>
+                        <li><span class="t">わたしと飛行船 水素の迷信</span><span class="a">真鍋博</span><span class="p">p.18</span></li>
+                        <li><span class="t">気球による科学的な観測</span><span class="a">石井千尋</span><span class="p">p.19</span></li>
+                        <li><span class="t">日本で楽しめる気球レジャー</span><span class="a">近藤石象</span><span class="p">p.21</span></li>
+                        <li><span class="t">ブイヤント航空懇談会の発足</span><span class="a"></span><span class="p">p.24</span></li>
+                        <li><span class="t">会則抜粋、入会のおすすめ</span><span class="a"></span><span class="p">p.24</span></li>
+                        <li><span class="t">ブイヤント航空懇談会会誌</span><span class="a"></span><span class="p">p.25</span></li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+        <p class="lead note-inline">※ 目次は各号の目次ページをもとに作成しています。題目・氏名の表記は原則として原文のままです。</p>
+    </section>
+
+    <!-- ▼ 別冊・その他の刊行物 ▼ -->
+    <section class="bg-light" id="other">
+        <div class="container">
+            <h2 class="section-heading">別冊・その他の刊行物</h2>
+            <div class="decade">
+            <details class="issue" id="other-bessatsu">
+                <summary><span class="issue-vol">Vol.15 別冊</span><span class="issue-date">1987年11月</span><span class="issue-count">1件</span></summary>
+                <div class="issue-body">
+                    <h4>別冊</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">双胴型 LTA「ヘリ・シップ」の提案及びその性能計算法</span><span class="a">安東茂典</span><span class="p"></span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="other-design">
+                <summary><span class="issue-vol">翻訳書『飛行船の設計』</span><span class="issue-date">1988年10月</span><span class="issue-count">1件</span></summary>
+                <div class="issue-body">
+                    <h4>翻訳</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">飛行船の設計（AIRSHIP DESIGN by Charles P. Burgess 日本語訳）</span><span class="a">翻訳：成田秀明、伊藤久、小段範久、岡本幸彦（NKK応用技術研究所 津研究センター）</span><span class="p"></span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="other-sokuho3">
+                <summary><span class="issue-vol">飛行船再開発に関する海外情報抄訳速報 No.3</span><span class="issue-date">1974年10月</span><span class="issue-count">17件</span></summary>
+                <div class="issue-body">
+                    <h4>海外情報抄訳</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">ツェッペリンは再び飛ぶか？安い貨物運送の計画（西独）</span><span class="a"></span><span class="p">p.1</span></li>
+                        <li><span class="t">何百隻の飛行船がやがて巨大運送機関として活躍するか？（西独）</span><span class="a"></span><span class="p">p.1</span></li>
+                        <li><span class="t">664回の飛行船航空で170万kmを走破（西独）</span><span class="a"></span><span class="p">p.2</span></li>
+                        <li><span class="t">熱空気気球の再来（フランス）</span><span class="a"></span><span class="p">p.2</span></li>
+                        <li><span class="t">核エネルギー推進のツェッペリーン？（西独）</span><span class="a"></span><span class="p">p.2</span></li>
+                        <li><span class="t">新しいツェッペリーン時代か？大貨物のための飛行船（西独）</span><span class="a"></span><span class="p">p.3</span></li>
+                        <li><span class="t">ミュルハイムの飛行船が世界を征服（西独）</span><span class="a"></span><span class="p">p.3</span></li>
+                        <li><span class="t">ツェッペリンの孫（西独）</span><span class="a"></span><span class="p">p.4</span></li>
+                        <li><span class="t">飛行船ヨーロッパ号がすぐ近く通った（スイス）</span><span class="a"></span><span class="p">p.5</span></li>
+                        <li><span class="t">誰がサボで”ヒンデンブルグ号”を破壊したか？（スイス）</span><span class="a"></span><span class="p">p.5</span></li>
+                        <li><span class="t">”鯨”は去っていった（スイス）</span><span class="a"></span><span class="p">p.5</span></li>
+                        <li><span class="t">”飛行船ヒンデンブルグ号”（スイス）</span><span class="a"></span><span class="p">p.6</span></li>
+                        <li><span class="t">さよなら”ヨーローパ号”（スイス）</span><span class="a"></span><span class="p">p.6</span></li>
+                        <li><span class="t">”巨人葉巻”が訪問（西独）</span><span class="a"></span><span class="p">p.6</span></li>
+                        <li><span class="t">最後のツェッペリーンは旅客を一人も運ばなかった（西独）</span><span class="a"></span><span class="p">p.7</span></li>
+                        <li><span class="t">”ヨーローパ号”ライン・ネッカル地方を行く（西独）</span><span class="a"></span><span class="p">p.7</span></li>
+                        <li><span class="t">飛行船の復帰（商業的空輸業務をする明日の軽飛行船）（スイス）</span><span class="a"></span><span class="p">p.8</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="other-sokuho2">
+                <summary><span class="issue-vol">飛行船再開発に関する海外情報抄訳速報 No.2</span><span class="issue-date">1974年9月</span><span class="issue-count">20件</span></summary>
+                <div class="issue-body">
+                    <h4>海外情報抄訳（記事名／掲載紙）</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">飛行船の復活</span><span class="a">モンロー ニュース</span><span class="p">p.1</span></li>
+                        <li><span class="t">ロケットを大切に</span><span class="a">ヴァージニアン・パイロット</span><span class="p">p.1</span></li>
+                        <li><span class="t">静かなる巨人</span><span class="a">エクスプレス・スター</span><span class="p">p.2</span></li>
+                        <li><span class="t">投書欄</span><span class="a">ニューズデー</span><span class="p">p.2</span></li>
+                        <li><span class="t">幽霊の復活</span><span class="a">テキサカナ ニュース</span><span class="p">p.2</span></li>
+                        <li><span class="t">待たれる飛行船会議</span><span class="a">サウスウェルズ エコー</span><span class="p">p.2</span></li>
+                        <li><span class="t">上昇気流に乗った飛行船</span><span class="a">ヒュッダーズフィールド デイリー エクザミナー</span><span class="p">p.3</span></li>
+                        <li><span class="t">飛び立つ飛行船</span><span class="a">イヴニング スタンダード</span><span class="p">p.3</span></li>
+                        <li><span class="t">巡航船としての飛行船</span><span class="a">ジャーナル オブ コマース</span><span class="p">p.3</span></li>
+                        <li><span class="t">飛行船の復活</span><span class="a">シカゴ コマース</span><span class="p">p.4</span></li>
+                        <li><span class="t">復活する飛行船</span><span class="a">アンカト フリー プレス</span><span class="p">p.4</span></li>
+                        <li><span class="t">飛行船の破片を集める男</span><span class="a">ハートフォードシェア・マーキュリー</span><span class="p">p.5</span></li>
+                        <li><span class="t">静かなる偵察</span><span class="a">マンチェスター イヴニング ニュース 他</span><span class="p">p.5</span></li>
+                        <li><span class="t">飛行船の将来、低燃費の貨物輸送機関</span><span class="a">コベントリー イヴニング テレグラフ</span><span class="p">p.5</span></li>
+                        <li><span class="t">"Europa号"でパリ上空飛行</span><span class="a">ユマニテ</span><span class="p">p.6</span></li>
+                        <li><span class="t">ガレージの中の優しい巨人”モビー・バルーン”</span><span class="a">ニューヨーク タイムス</span><span class="p">p.6</span></li>
+                        <li><span class="t">大空に挑戦した宿命の飛行</span><span class="a">マンチェスター イヴニング ニュース</span><span class="p">p.7</span></li>
+                        <li><span class="t">航空芸術点、カンタスギャラリー</span><span class="a">フライト インターナショナル</span><span class="p">p.7</span></li>
+                        <li><span class="t">無人係留空中プラットフォーム</span><span class="a">エアフォースワン</span><span class="p">p.7</span></li>
+                        <li><span class="t">テフロンＦＥＰ絶縁電線</span><span class="a">ジュネーブ デュポン情報</span><span class="p">p.8</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="other-sokuho1">
+                <summary><span class="issue-vol">飛行船再開発に関する海外情報抄訳速報 No.1</span><span class="issue-date">1974年8月</span><span class="issue-count">23件</span></summary>
+                <div class="issue-body">
+                    <h4>海外情報抄訳（記事名／掲載紙）</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">警察用飛行船</span><span class="a">Northwest Leader（Los Angeles, Cal）</span><span class="p">p.1</span></li>
+                        <li><span class="t">綿の輸送に飛行船を</span><span class="a">Machine Design（Cleveland, Ohio）</span><span class="p">p.1</span></li>
+                        <li><span class="t">飛行船（軟式）教室</span><span class="a">San Jose News（Cal）</span><span class="p">p.1</span></li>
+                        <li><span class="t">ヘリウム</span><span class="a">Enterprise-Journal（Beaumont, Texas）</span><span class="p">p.1</span></li>
+                        <li><span class="t">ヘリウム馬の再来</span><span class="a">Times-Democrat（Davenport, Iowa）</span><span class="p">p.2</span></li>
+                        <li><span class="t">ヘリウム充填機操縦士</span><span class="a">Los Angeles Times</span><span class="p">p.2</span></li>
+                        <li><span class="t">飛行船の時代来るか</span><span class="a">サムター・アイテム</span><span class="p">p.3</span></li>
+                        <li><span class="t">復活する飛行船</span><span class="a">ボストン グローブ</span><span class="p">p.3</span></li>
+                        <li><span class="t">現実性のある予言</span><span class="a">ニュース サン センチネル</span><span class="p">p.4</span></li>
+                        <li><span class="t">飛行船再び大空へ</span><span class="a">ペニンスラ ヘラルド</span><span class="p">p.4</span></li>
+                        <li><span class="t">太っちょの女性に惚れて</span><span class="a">フライング</span><span class="p">p.4</span></li>
+                        <li><span class="t">商魂に利用された飛行船の爆発</span><span class="a">ハートフォードシェア・マーキュリー</span><span class="p">p.5</span></li>
+                        <li><span class="t">警察用小型軟式飛行船</span><span class="a">ファクス フォアキャスト</span><span class="p">p.5</span></li>
+                        <li><span class="t">空中パトロール計画、ロンドンで検討</span><span class="a">レウイシャム ジャーナル</span><span class="p">p.5</span></li>
+                        <li><span class="t">来るか飛行船時代</span><span class="a">ベドフォードシャー タイムス</span><span class="p">p.5</span></li>
+                        <li><span class="t">ゴールドウォーター議員、飛行船を支持</span><span class="a">シカゴ トリビューン</span><span class="p">p.6</span></li>
+                        <li><span class="t">貨物の大量輸送に、大型飛行船</span><span class="a">デトロイト ニュース</span><span class="p">p.6</span></li>
+                        <li><span class="t">テキサス・ナコッダッチスに飛来した飛行船</span><span class="a">センテネル</span><span class="p">p.7</span></li>
+                        <li><span class="t">航空輸送に飛行船の活用計画</span><span class="a">シャーマン・デモクラット（テキサス）</span><span class="p">p.7</span></li>
+                        <li><span class="t">LTA</span><span class="a">アビエーション ウィーク &amp; スペース テクノロジー</span><span class="p">p.7</span></li>
+                        <li><span class="t">ゴールドウォーター議員の海軍</span><span class="a">ハーリントン、テキサス、バアレースター</span><span class="p">p.8</span></li>
+                        <li><span class="t">円盤型スカイ・シップの建造</span><span class="a">ロンドン タイムス</span><span class="p">p.8</span></li>
+                        <li><span class="t">トロイ近郊に着陸したシェイプト飛行船</span><span class="a">インデックス ジャーナル</span><span class="p">p.8</span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="other-prep">
+                <summary><span class="issue-vol">設立準備会資料</span><span class="issue-date">1974年4月</span><span class="issue-count">2件</span></summary>
+                <div class="issue-body">
+                    <h4>日本航空船・気球協会</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">空に浮かぶフレームのない見晴らし台「展望気球」について</span><span class="a">日本航空船・気球協会 近藤石象</span><span class="p"></span></li>
+                        <li><span class="t">日本航空船・気球協会 設立趣意書</span><span class="a">近藤石象</span><span class="p"></span></li>
+                    </ul>
+                </div>
+            </details>
+            <details class="issue" id="other-sjac33">
+                <summary><span class="issue-vol">航空宇宙技術動向 No.33「LTA航空機開発に関する海外動向調査」（研究調査受託）</span><span class="issue-date">1980年3月</span><span class="issue-count">7件</span></summary>
+                <div class="issue-body">
+                    <h4>目次</h4>
+                    <ul class="toc-list">
+                        <li><span class="t">第1章 世界の概況</span><span class="a"></span><span class="p">p.1</span></li>
+                        <li><span class="t">第2章 アメリカにおける開発動向（概況／米沿岸警備隊におけるパトロール救難用LTA航空機の開発／重量物輸送用の開発／空軍および海軍が検討している利用法／通信用LTA航空機であるTCOMの成果と現状／高高度プラットフォームとしてのHAPPシステムの成果と現状／公害（大気汚染）調査用のATOMSAT計画／LTA航空機の皮膜材料の開発／飛行船建造業者としてのGood Year Aerospace社の経営首脳部の開発姿勢）</span><span class="a"></span><span class="p">p.5</span></li>
+                        <li><span class="t">第3章 カナダにおける開発動向（新型飛行船の使用目的と性能／なぜカナダで使用を計画しているのか／導入に期待を寄せるユーザーは誰か／安全性の研究／経済性の研究／研究のまとめ）</span><span class="a"></span><span class="p">p.90</span></li>
+                        <li><span class="t">第4章 イギリスにおける開発動向（イギリスの概況／AD-500商用飛行船の開発とその概況／Thermo-Skyship 計画の概況／飛行船に対する英国民間耐空性要求）</span><span class="a"></span><span class="p">p.109</span></li>
+                        <li><span class="t">第5章 フランスにおける開発動向（開発の歴史／国際会議と開発の現状／フランスにおける開発の状況：SNIAS, Zodiac, Balaskovic／開発に対する展望）</span><span class="a"></span><span class="p">p.131</span></li>
+                        <li><span class="t">第6章 西ドイツにおける開発動向（はしがき／DAL システム／ハンブルグ飛行船製造会社の計画／コンテナ原子力飛行船 ALV-C/1／デルタ翼付ハイブリッド飛行船ＨＺ）</span><span class="a"></span><span class="p">p.145</span></li>
+                        <li><span class="t">参考文献</span><span class="a"></span><span class="p">p.156</span></li>
+                    </ul>
+                </div>
+            </details>
+            </div>
+            <p class="back-link"><a href="publications.html">← 出版物へ戻る</a></p>
+        </div>
+    </section>
+
+    <script>
+    (function () {
+        var input = document.getElementById('bn-search');
+        var status = document.getElementById('bn-status');
+        if (!input) return;
+        var defaultText = status.textContent;
+        var issues = Array.prototype.slice.call(document.querySelectorAll('details.issue'));
+        var norm = function (s) { return (s.normalize ? s.normalize('NFKC') : s).toLowerCase(); };
+        input.addEventListener('input', function () {
+            var q = norm(input.value.trim());
+            var hits = 0, vols = 0;
+            issues.forEach(function (d) {
+                var head = norm(d.querySelector('summary').textContent);
+                var whole = q && head.indexOf(q) >= 0;
+                var any = false;
+                Array.prototype.forEach.call(d.querySelectorAll('li'), function (li) {
+                    var m = !q || whole || norm(li.textContent).indexOf(q) >= 0;
+                    li.hidden = !m;
+                    if (q && m) { any = true; hits++; }
+                });
+                Array.prototype.forEach.call(d.querySelectorAll('.toc-list'), function (ul) {
+                    var h = ul.previousElementSibling;
+                    if (h && h.tagName === 'H4') h.hidden = !ul.querySelector('li:not([hidden])');
+                });
+                d.hidden = q ? !any : false;
+                d.open = q ? any : false;
+                if (q && any) vols++;
+            });
+            Array.prototype.forEach.call(document.querySelectorAll('.decade'), function (dec) {
+                dec.hidden = q ? !dec.querySelector('details.issue:not([hidden])') : false;
+            });
+            Array.prototype.forEach.call(document.querySelectorAll('.issue-missing'), function (m) { m.hidden = !!q; });
+            status.textContent = q ? (hits ? vols + '冊・' + hits + '件が見つかりました' : '該当する記事は見つかりませんでした') : defaultText;
+        });
+    })();
+    </script>
+
+</main>
+
+<footer>
+    <p class="footer-links"><a href="privacy.html">プライバシーポリシー</a></p>
+    <p>&copy; 2026 ブイヤント航空懇談会</p>
+</footer>
+
+</body>
+</html>
